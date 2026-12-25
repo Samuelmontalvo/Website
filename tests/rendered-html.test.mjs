@@ -202,8 +202,8 @@ test("publications pages list every record with author roles", async () => {
   ]) {
     const html = await (await render(path)).text();
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
-    assert.equal((html.match(/class="publication-row"/g) ?? []).length, 141);
-    assert.equal((html.match(/class="publication-source"/g) ?? []).length, 140);
+    assert.equal((html.match(/class="publication-row"/g) ?? []).length, 140);
+    assert.equal((html.match(/class="publication-source"/g) ?? []).length, 139);
     const articles = html.split('class="publication-group"')[1];
     assert.equal((articles.match(/class="publication-row"/g) ?? []).length, 55);
     assert.equal(articles.split(`<span class="role-label">${first}</span>`).length - 1, 14);
@@ -241,10 +241,10 @@ test("both languages link directly to the selected papers and full CV", async ()
     assert.ok(heading.includes(path === "/es" ? 'href="/es/publications"' : 'href="/publications"'));
     assert.match(heading, /First author on 14 and last author on 14|Primer autor en 14 y último autor en 14/);
     const cv = path === "/es" ? "samuel-montalvo-cv-es.pdf" : "samuel-montalvo-cv.pdf";
-    assert.ok(heading.includes(`href="/${cv}?v=20261225" download`));
+    assert.ok(heading.includes(`href="/${cv}?v=20261225b" download`));
     assert.match(heading, path === "/es"
-      ? /55 artículos revisados por pares, 7 prepublicaciones y 78 resúmenes y actas de congresos/
-      : /55 peer-reviewed articles, 7 preprints, and 78 conference abstracts and proceedings/);
+      ? /55 artículos revisados por pares, 7 prepublicaciones y 77 resúmenes y actas de congresos/
+      : /55 peer-reviewed articles, 7 preprints, and 77 conference abstracts and proceedings/);
     assert.doesNotMatch(heading, /accepted manuscript|manuscrito aceptado/i);
     assert.doesNotMatch(html, /href="https:\/\/doi\.org\/10\.3389\/fphys\.2026\.2032151"/);
     assert.match(html, /class="update-status">(In press|En prensa)</);
@@ -289,10 +289,10 @@ test("ships site-specific metadata and accessible assets", async () => {
   assert.match(spanishPage, /PortfolioPage locale="es"/);
   const groups = JSON.parse(publicationData.split("export const publicationGroups = ")[1].split(" as const;")[0]);
   const records = groups.flatMap(group => group.items);
-  assert.deepEqual(groups.map(group => group.items.length), [55, 7, 78, 1]);
-  assert.equal(new Set(records.map(item => item.citation)).size, 141);
+  assert.deepEqual(groups.map(group => group.items.length), [55, 7, 77, 1]);
+  assert.equal(new Set(records.map(item => item.citation)).size, 140);
   const archive = records.map(item => item.href);
-  assert.equal(new Set(archive).size, 141);
+  assert.equal(new Set(archive).size, 140);
   assert.equal(records.filter(item => item.label === "PubMed").length, 44);
   const nsca = records.filter(item => item.year >= "2018" && item.citation.includes("(NSCA) National Conference"));
   assert.equal(nsca.length, 34);

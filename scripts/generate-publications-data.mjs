@@ -125,10 +125,6 @@ const directSourceOverrides = [
     "The Effects of Overground and Treadmill Sprint Training on Body Composition",
     "https://doi.org/10.1519/JSC.0000000000002990",
   ],
-  [
-    "Effects of Treadmill and Overground Sprint Training Modes",
-    "https://doi.org/10.1519/JSC.0000000000001586",
-  ],
 ];
 
 function resolvedSource(publication, groupKey) {

@@ -993,13 +993,6 @@ export const publicationGroups = [
         "citation": "Amador, M., Perales, J., Montalvo, S., Dorgo, S., & Bajpeyi, S. (2016). The Effects of Two Different Sprint Training Modalities on Sprint Speed, Aerobic Fitness and Body Composition. International Journal of Exercise Science: Conference Proceedings, 2(8), Article 48.",
         "href": "https://digitalcommons.wku.edu/ijesab/vol2/iss8/48/",
         "label": "Repository"
-      },
-      {
-        "id": "abstracts-43",
-        "year": "2016",
-        "citation": "Dorgo, S., Perales, J., Montalvo, S., Amador, M., & Bajpeyi, S. (2016). Effects of Treadmill and Overground Sprint Training Modes on Sprint Speed, Body Composition and Aerobic Power. National Strength and Conditioning Association (NSCA) National Conference, New Orleans, LA.",
-        "href": "https://doi.org/10.1519/JSC.0000000000001586",
-        "label": "DOI"
       }
     ]
   },

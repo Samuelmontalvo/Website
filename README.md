@@ -17,10 +17,10 @@ Reduced motion and direct links to sections skip the animation.
 ## Publication record
 
 The December 25, 2026 English and Spanish CVs in `Academic_Sam/academic_cv/final`
-and the source data contain 141 records. These include 55 peer-reviewed articles,
-7 preprints, 78 conference abstracts and proceedings, and 1 accepted manuscript.
+and the source data contain 140 records. These include 55 peer-reviewed articles,
+7 preprints, 77 conference abstracts and proceedings, and 1 accepted manuscript.
 Multiple records can describe the same study. The 34 individually cited NSCA
-abstracts from 2018–2022 are part of the 78. The CV's broader NSCA authorship
+abstracts from 2018–2022 are part of the 77. The CV's broader NSCA authorship
 summary includes 40 more from 2023–2026 without individual references.
 
 To refresh the counts, use the final English Markdown CV. The generator

@@ -566,7 +566,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
   const education = educationByLocale[locale];
   const recentUpdates = recentUpdatesByLocale[locale];
   const code = codeByLocale[locale];
-  const cv = locale === "es" ? "/samuel-montalvo-cv-es.pdf?v=20261225" : "/samuel-montalvo-cv.pdf?v=20261225";
+  const cv = locale === "es" ? "/samuel-montalvo-cv-es.pdf?v=20261225b" : "/samuel-montalvo-cv.pdf?v=20261225b";
   const updates = recentUpdates.items.map(item => (
     <li key={item.text}>
       <time dateTime={item.dateTime}>{item.date}</time>

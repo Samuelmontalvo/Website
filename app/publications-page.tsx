@@ -8,7 +8,7 @@ import { StructuredData } from "./structured-data";
 
 export function PublicationsPage({ locale }: { locale: Locale }) {
   const es = locale === "es";
-  const cv = es ? "/samuel-montalvo-cv-es.pdf?v=20261225" : "/samuel-montalvo-cv.pdf?v=20261225";
+  const cv = es ? "/samuel-montalvo-cv-es.pdf?v=20261225b" : "/samuel-montalvo-cv.pdf?v=20261225b";
   return (
     <>
       <a className="skip-link" href="#main-content">{es ? "Ir al contenido" : "Skip to content"}</a>
