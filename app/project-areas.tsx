@@ -1,106 +1,102 @@
-type Locale = "en" | "es";
+import { Activity, ArrowRight, Dna, HeartPulse, PersonStanding, Smartphone, Wind } from "lucide-react";
+import type { Locale } from "./page";
 
-const projectAreas = {
-  en: [
-    {
-      label: "NIH consortium",
-      title: "MoTrPAC",
-      body: "Integrating plasma proteomics (189 proteins), metabolomics (448 metabolites), whole-blood transcriptomics (7,066 transcripts), and skeletal muscle and adipose assays across acute and chronic exercise interventions (N = 206 human cohort) with clinical exercise tests.",
-      tags: ["Multi-omics", "Clinical phenotyping", "Cardioprotective metabolism"],
+const areas = [
+  {
+    icon: Dna,
+    study: "motrpac-acute-multi-omics",
+    en: {
+      title: "Molecular responses",
+      body: "In the Molecular Transducers of Physical Activity Consortium (MoTrPAC), I study how fitness relates to molecular changes in blood, muscle and fat after exercise.",
+      link: "Explore the MoTrPAC preprint",
     },
-    {
-      label: "Athlete performance",
-      title: "High-performance sport",
-      body: "With Stanford Baseball and international sports-science teams, I study how athletes adapt to training through countermovement jump force-time kinetics, isometric mid-thigh pull, resisted sprints, and AI video-based jump assessment.",
-      tags: ["Performance testing", "Athlete monitoring", "Force-time kinetics"],
+    es: {
+      title: "Respuestas moleculares",
+      body: "En el consorcio MoTrPAC estudio cómo se relaciona la capacidad cardiorrespiratoria con los cambios moleculares en la sangre, el músculo y el tejido adiposo después del ejercicio.",
+      link: "Consultar la prepublicación de MoTrPAC",
     },
-    {
-      label: "Integrated physiology",
-      title: "Cardiopulmonary exercise testing",
-      body: "For the MoTrPAC CPET core lab, I lead multi-center gas-exchange quality control, automated ventilatory threshold (VT1/VT2) detection software, accelerometry-derived fitness modeling, and physiology-based FRIEND VO2peak equations.",
-      tags: ["Quality control", "Thresholds", "FRIEND equations"],
+  },
+  {
+    icon: Wind,
+    study: "nmd-cpet-recovery",
+    en: {
+      title: "Exercise testing",
+      body: "Cardiopulmonary exercise testing (CPET) measures how the body uses oxygen. I check gas exchange data, identify ventilatory thresholds and study recovery after exercise.",
+      link: "Read the recovery study",
     },
-    {
-      label: "Sports cardiology",
-      title: "ECG and sports cardiology",
-      body: "Large digital ECG datasets (N = 9,254 young athletes) let us evaluate screening criteria in female and male athletes across racial groups. At Stanford, I study repolarization, ST-segment plausibility, and sex-specific LVH thresholds.",
-      tags: ["Athlete ECG", "Screening criteria", "Sex-specific thresholds"],
+    es: {
+      title: "Pruebas de esfuerzo",
+      body: "La prueba cardiopulmonar de ejercicio (CPET) mide cómo utiliza el cuerpo el oxígeno. Reviso los datos de intercambio gaseoso, identifico los umbrales ventilatorios y estudio la recuperación.",
+      link: "Ver el estudio sobre recuperación",
     },
-    {
-      label: "Clinical exercise physiology",
-      title: "Clinical populations",
-      body: "In spinal muscular atrophy (SMA) and neuromuscular disease with limited mobility, post-exercise recovery measurements can be more informative than peak-exercise values. A complementary line of work quantifies carotid blood flow and shear stress across eccentric and submaximal exercise modalities.",
-      tags: ["Neuromuscular disease", "Exercise recovery", "Endothelial shear stress"],
+  },
+  {
+    icon: HeartPulse,
+    study: "athlete-ecg-lvh",
+    en: {
+      title: "Sports cardiology",
+      body: "What does a typical electrocardiogram (ECG) look like in a young athlete? I study how the voltage and duration of the QRS complex vary with age and sex.",
+      link: "See the proposed ECG thresholds",
     },
-    {
-      label: "Digital research",
-      title: "AI agents and apps",
-      body: "I build auditable multi-omic harmonization agents (RefMet), privacy-preserving computer-vision movement assessment tools, and bilingual language-model coaching for physical activity inside the My Heart Counts digital biobank trial (N = 15,000 target enrollment).",
-      tags: ["Research agents", "Digital health", "Bilingual LLM coaching"],
+    es: {
+      title: "Cardiología deportiva",
+      body: "¿Cómo es el electrocardiograma (ECG) de un deportista joven? Estudio cómo varían el voltaje y la duración del complejo QRS según la edad y el sexo.",
+      link: "Ver los umbrales de ECG propuestos",
     },
-  ],
-  es: [
-    {
-      label: "Consorcio de los NIH",
-      title: "MoTrPAC",
-      body: "Integro proteómica plasmática (189 proteínas), metabolómica (448 metabolitos), transcriptómica en sangre total (7,066 transcritos) y ensayos en músculo esquelético y tejido adiposo durante intervenciones de ejercicio agudo y crónico (cohorte humana N = 206) con pruebas clínicas de ejercicio.",
-      tags: ["Multiómica", "Fenotipado clínico", "Metabolismo cardioprotector"],
+  },
+  {
+    icon: PersonStanding,
+    study: "basketball-monitoring",
+    en: {
+      title: "Sports performance",
+      body: "With Stanford Baseball and international collaborators, I study how athletes adapt to training. We measure sprint times, jump height and the forces athletes produce.",
+      link: "See the basketball season study",
     },
-    {
-      label: "Rendimiento deportivo",
-      title: "Alto rendimiento deportivo",
-      body: "Con Stanford Baseball y equipos internacionales de ciencias del deporte, estudio cómo se adaptan los atletas al entrenamiento mediante cinética fuerza-tiempo en salto con contramovimiento, tracción isométrica de medio muslo, sprints con resistencia y evaluación de saltos por video con IA.",
-      tags: ["Pruebas de rendimiento", "Monitoreo de atletas", "Cinética fuerza-tiempo"],
+    es: {
+      title: "Rendimiento deportivo",
+      body: "Con el equipo de béisbol de Stanford y colegas de otros países, estudio cómo se adaptan los deportistas al entrenamiento. Medimos tiempos de carrera, altura de salto y fuerza.",
+      link: "Ver el estudio de una temporada de baloncesto",
     },
-    {
-      label: "Fisiología integrada",
-      title: "Prueba cardiopulmonar de ejercicio",
-      body: "En el laboratorio central de CPET de MoTrPAC trabajo en el control de calidad multicéntrico de intercambio gaseoso, software de detección automatizada de umbrales ventilatorios (VT1/VT2), predicción por acelerometría y ecuaciones pronósticas FRIEND de VO2peak.",
-      tags: ["Control de calidad", "Umbrales", "Ecuaciones FRIEND"],
+  },
+  {
+    icon: Activity,
+    study: "carotid-shear-stress",
+    en: {
+      title: "Vascular physiology",
+      body: "How does exercise affect blood vessels? I compare carotid blood flow and shear stress, the frictional force per unit area that flowing blood exerts on the artery wall.",
+      link: "Compare exercise modes",
     },
-    {
-      label: "Electrocardiografía",
-      title: "ECG y cardiología deportiva",
-      body: "Las bases de datos digitales de ECG (N = 9,254 deportistas jóvenes) permiten evaluar criterios de detección en mujeres y hombres de distintos grupos raciales. En Stanford estudio la repolarización, el segmento ST y los umbrales de HVI específicos por sexo.",
-      tags: ["ECG de atletas", "Criterios de detección", "Umbrales por sexo"],
+    es: {
+      title: "Fisiología vascular",
+      body: "¿Cómo afecta el ejercicio a los vasos sanguíneos? Comparo el flujo sanguíneo en la carótida y el esfuerzo de cizallamiento, la fuerza de fricción por unidad de superficie que la sangre ejerce sobre la pared arterial.",
+      link: "Comparar modalidades de ejercicio",
     },
-    {
-      label: "Fisiología clínica del ejercicio",
-      title: "Poblaciones clínicas",
-      body: "En atrofia muscular espinal (SMA) y enfermedades neuromusculares con movilidad limitada, las mediciones durante la recuperación pueden ser más informativas que los valores de esfuerzo máximo. Otra línea cuantifica el flujo sanguíneo carotídeo y el estrés de cizallamiento endotelial en distintas modalidades de ejercicio.",
-      tags: ["Enfermedad neuromuscular", "Recuperación del ejercicio", "Estrés de cizallamiento"],
+  },
+  {
+    icon: Smartphone,
+    study: "my-heart-counts",
+    en: {
+      title: "Digital health",
+      body: "Can personalized text messages help people walk more? The My Heart Counts trial, whose protocol I coauthored, is recruiting participants to test this in English and Spanish.",
+      link: "Explore the trial protocol",
     },
-    {
-      label: "Investigación digital",
-      title: "Agentes de IA y aplicaciones",
-      body: "Desarrollo agentes auditables de armonización multiómica (RefMet), herramientas de visión por computadora para análisis del movimiento y orientación bilingüe para la actividad física con modelos de lenguaje dentro del ensayo digital My Heart Counts (meta N = 15,000).",
-      tags: ["Agentes de investigación", "Salud digital", "Orientación bilingüe con LLM"],
+    es: {
+      title: "Salud digital",
+      body: "¿Pueden los mensajes de texto personalizados ayudar a que las personas caminen más? El ensayo My Heart Counts, de cuyo protocolo soy coautor, está reclutando participantes para responder a esta pregunta en inglés y español.",
+      link: "Consultar el protocolo del ensayo",
     },
-  ],
-} as const;
+  },
+] as const;
 
-export function ProjectAreas({ locale = "en" }: { locale?: Locale }) {
+export function ProjectAreas({ locale }: { locale: Locale }) {
   return (
-    <div
-      className="project-grid"
-      aria-label={locale === "es" ? "Áreas de proyectos" : "Project areas"}
-    >
-      {projectAreas[locale].map((project, index) => (
-        <article className="project-card" key={project.title}>
-          <div className="project-card-head">
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <span>{project.label}</span>
-          </div>
-          <h3>{project.title}</h3>
-          <p>{project.body}</p>
-          <div
-            className="project-tags"
-            aria-label={`${project.title} ${locale === "es" ? "temas" : "topics"}`}
-          >
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
+    <div className="project-grid" id="research-areas">
+      {areas.map(({ icon: Icon, study, ...area }) => (
+        <article key={study} className="project-card">
+          <Icon size={28} aria-hidden="true" />
+          <h3>{area[locale].title}</h3>
+          <p>{area[locale].body}</p>
+          <a href={`#${study}`}>{area[locale].link} <ArrowRight aria-hidden="true" /></a>
         </article>
       ))}
     </div>

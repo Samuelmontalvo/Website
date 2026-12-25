@@ -3,18 +3,40 @@
 Source for [samuelmontalvo.com](https://www.samuelmontalvo.com/), Samuel
 Montalvo's bilingual research profile and tools portfolio.
 
-The site includes English and Spanish pages, research areas, software projects,
-selected papers, the publication record, education and service, and downloadable
-CVs in both languages.
+Both English and Spanish pages lead with the research areas, publications and
+software, followed by biography, education, service and contact information.
+Each research topic links to a selected paper, which states its design, main
+result, author role and DOI. Charts are redrawn from values reported in each
+paper; keep the source note in step when editing them. The searchable list of
+all records is at `/publications` and `/es/publications`.
 
-The English CV download uses the final English PDF from `Academic_Sam`, dated
-October 21, 2026. Both English download links include a version parameter so
-returning visitors receive the updated file.
+The introduction animates for 1.85 seconds on a page load without a fragment.
+The decorative curves contain no participant data. All links work immediately.
+Reduced motion and direct links to sections skip the animation.
 
-The October 23, 2026 design refresh uses a restrained white, gray, and Stanford
-cardinal palette, with a responsive introduction and interactive research and
-workflow maps. The maps describe the relationships between research activities;
-they do not imply that every project runs through one automated pipeline.
+## Publication record
+
+The December 25, 2026 English and Spanish CVs in `Academic_Sam/academic_cv/final`
+and the source data contain 141 records. These include 55 peer-reviewed articles,
+7 preprints, 78 conference abstracts and proceedings, and 1 accepted manuscript.
+Multiple records can describe the same study. The 34 individually cited NSCA
+abstracts from 2018–2022 are part of the 78. The CV's broader NSCA authorship
+summary includes 40 more from 2023–2026 without individual references.
+
+To refresh the counts, use the final English Markdown CV. The generator
+preserves citation anchors, uses curated article links, and stops for
+unrecognized categories or manuscript statuses. Replace both PDFs in
+`public/` and update the PDF query strings and test expectations.
+
+```bash
+node scripts/generate-publications-data.mjs path/to/samuel-montalvo-academic-cv-en.md app/publications-data.ts
+```
+
+Both homepages show the category totals and six selected papers. The full list
+is on the publications pages and in the CV PDFs. Author roles are read from the
+citation order. An accepted manuscript shows "In press" without a DOI link,
+because the DOI may not resolve before publication. In the homepage updates,
+replace its `status` with `href` and `action` once the DOI works.
 
 ## Run locally
 
@@ -43,21 +65,23 @@ The existing public pages do not require application secrets or a database.
 | Location | Purpose |
 | --- | --- |
 | `app/page.tsx`, `app/es/page.tsx` | English profile and Spanish entry point |
-| `app/project-areas.tsx` | Research areas and highlights |
+| `app/intro.tsx` | Opening animation, with motion settings in `app/globals.css` |
+| `app/project-areas.tsx` | Research areas and study links |
 | `app/selected-papers.tsx` | Selected papers and visual summaries |
-| `app/publications-data.ts` | Publication records used by both languages |
+| `app/publications-data.ts` | Source records for the publication list and totals |
 | `app/globals.css`, `app/layout.tsx` | Styling, page layout, and metadata |
-| `app/research-networks.tsx`, `app/research-networks.css` | Bilingual interactive research and workflow maps |
-| `app/mobile-menu.tsx` | Mobile navigation with selection and Escape dismissal |
-| `public/` | Portraits, project images, paper figures, and bilingual CV PDFs |
+| `app/result-chart.tsx` | Result charts, built as accessible tables |
+| `app/publications-page.tsx`, `app/publication-browser.tsx` | Searchable publication list |
+| `app/publication-stats.ts` | Author roles and counts |
+| `app/structured-data.tsx`, `app/robots.ts`, `app/sitemap.ts` | Search engine metadata |
+| `app/navigation.tsx`, `app/mobile-menu.tsx` | Section tracking, language switch and mobile menu |
+| `public/` | Portraits, project images, and bilingual CV PDFs |
 | `tests/rendered-html.test.mjs` | Server-rendered page and asset checks |
 | `scripts/generate-publications-data.mjs` | Optional publication-data generation from a separately supplied CV Markdown file |
 | `worker/`, `build/`, `vite.config.ts` | Vinext/Vite and Cloudflare Workers integration |
 | `.openai/hosting.json` | Existing Sites project identity and optional storage bindings |
 
-The stack uses React, TypeScript, Vinext, Vite, and Cloudflare Workers. Optional
-ChatGPT authentication helpers and D1/Drizzle examples are retained from the
-Sites source; the public profile does not require sign-in.
+The stack uses React, TypeScript, Vinext, Vite, and Cloudflare Workers.
 
 The generated publication data and final CV PDFs are included. The separate
 academic-CV authoring project is not required to build or run this website.
@@ -82,5 +106,5 @@ remains `master`.
 
 Dependencies, generated build output, runtime state, and environment files are
 excluded by `.gitignore`. The lockfile is committed for reproducible installs.
-Figure attribution and source links are retained in the site; inclusion in this
+Source links for the redrawn charts are retained in the site. Inclusion in this
 repository does not grant additional rights to third-party material.

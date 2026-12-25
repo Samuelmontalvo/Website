@@ -1,360 +1,341 @@
 import type { Locale } from "./page";
-
-const externalIcon = (
-  <svg viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M5 11 11 5M6 5h5v5" />
-  </svg>
-);
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { articleCount, firstAuthorCount, lastAuthorCount, type AuthorRole } from "./publication-stats";
+import { publicationGroups, totalPublicationCount } from "./publications-data";
+import { ResultChart, type ChartRow } from "./result-chart";
 
 type LocalizedText = Record<Locale, string>;
 
 type SelectedPaper = {
   id: string;
   year: string;
+  role: AuthorRole;
   title: string;
+  question: LocalizedText;
   journal: string;
-  href: string;
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  figureHref?: string;
-  figureLabel?: LocalizedText;
-  figureCredit: string;
-  license?: string;
-  licenseHref?: string;
-  originalVisual?: "digital" | "ecg";
+  doi: string;
   focus: LocalizedText;
-  summary: LocalizedText;
-  imageAlt: LocalizedText;
+  design: LocalizedText;
+  result: LocalizedText;
+  source: LocalizedText;
+  // Links to the table or figure the plotted values come from, when it is open access.
+  sourceHref?: string;
+  chart?: { title: LocalizedText; max: number; rows: ChartRow[] };
+  table?: { title: LocalizedText; head?: LocalizedText[]; rows: LocalizedText[][] };
 };
 
+const same = (text: string): LocalizedText => ({ en: text, es: text });
+
+// Every value below comes from the cited paper. Keep the source note in step with any edit.
 const selectedPapers: SelectedPaper[] = [
   {
     id: "motrpac-acute-multi-omics",
     year: "2026",
+    role: "coauthor",
+    question: {
+      en: "Do blood, muscle and fat respond alike to exercise?",
+      es: "¿Responden igual al ejercicio la sangre, el músculo y el tejido adiposo?",
+    },
     title:
       "Multi-Omic, Multi-Tissue Responses to Acute Exercise in Sedentary Adults: Findings from the Molecular Transducers of Physical Activity Consortium",
-    journal: "bioRxiv · MoTrPAC Study Group; Katz et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/42164870/",
-    image: "/selected-papers/motrpac-multi-omic-figure-2.jpg",
-    imageWidth: 738,
-    imageHeight: 900,
-    figureHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13184684/#F2",
-    figureLabel: { en: "Figure 2", es: "Figura 2" },
-    figureCredit: "MoTrPAC Study Group; Katz et al., bioRxiv (2026)",
-    license: "CC BY 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by/4.0/",
-    focus: {
-      en: "MoTrPAC · Acute exercise multi-omics · Preprint",
-      es: "MoTrPAC · Multiómica del ejercicio agudo · Preprint",
+    journal: "bioRxiv · MoTrPAC Study Group · Katz et al.",
+    doi: "10.64898/2026.02.27.702183",
+    focus: { en: "MoTrPAC · Preprint (no peer review)", es: "MoTrPAC · Prepublicación sin revisión por pares" },
+    design: {
+      en: "175 sedentary adults randomized to one session of endurance exercise, resistance exercise or rest.",
+      es: "175 adultos sedentarios asignados al azar a una sesión de ejercicio aeróbico, ejercicio de fuerza o reposo.",
     },
-    summary: {
-      en: "This preprint maps acute molecular responses in blood, skeletal muscle, and adipose tissue after endurance and resistance exercise.",
-      es: "Este preprint describe respuestas moleculares agudas en sangre, músculo esquelético y tejido adiposo después de ejercicio de resistencia y fuerza.",
+    result: {
+      en: "Most changes appeared in only one tissue. Of 8,929 transcripts that changed in muscle, 40% also changed in blood, but only 1% in fat.",
+      es: "La mayoría de los cambios aparecieron en un solo tejido. De los 8929 transcritos que cambiaron en el músculo, el 40 % también cambió en la sangre, pero solo el 1 % en el tejido adiposo.",
     },
-    imageAlt: {
-      en: "Heatmaps and plots showing exercise-induced molecular changes across blood, skeletal muscle, and adipose tissue.",
-      es: "Mapas de calor y gráficas de los cambios moleculares inducidos por el ejercicio en sangre, músculo esquelético y tejido adiposo.",
+    chart: {
+      title: { en: "Muscle changes also found in another tissue", es: "Cambios del músculo también presentes en otro tejido" },
+      max: 100,
+      rows: [
+        { label: { en: "Transcripts, blood", es: "Transcritos, sangre" }, value: 40, text: same("40%"), emphasis: true },
+        { label: { en: "Transcripts, fat", es: "Transcritos, tejido adiposo" }, value: 1, text: same("1%") },
+        { label: { en: "Metabolites, blood", es: "Metabolitos, sangre" }, value: 68, text: same("68%"), emphasis: true },
+        { label: { en: "Metabolites, fat", es: "Metabolitos, tejido adiposo" }, value: 11, text: same("11%") },
+      ],
     },
-  },
-  {
-    id: "resisted-sprint-training",
-    year: "2025",
-    title:
-      "Resisted Sprint Training Improves Overground Sprint, Jump, and Isometric Mid-Thigh Pull Kinetics and Kinematics in Male Youth Ice Hockey Players",
-    journal: "Journal of Human Kinetics · Dietze-Hermosa et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/40837520/",
-    image: "/selected-papers/resisted-sprint-figure-1.jpg",
-    imageWidth: 516,
-    imageHeight: 369,
-    figureHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12360930/#F1",
-    figureLabel: { en: "Figure 1", es: "Figura 1" },
-    figureCredit: "Dietze-Hermosa et al., Journal of Human Kinetics (2025)",
-    license: "CC BY 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by/4.0/",
-    focus: {
-      en: "High performance · Resisted sprint training",
-      es: "Rendimiento deportivo · Sprint con resistencia",
+    source: {
+      en: "Share of 8,929 transcripts and 106 metabolites. Redrawn from the Results text; see Figure 2",
+      es: "Proporción de 8929 transcritos y 106 metabolitos. Elaborado con datos del texto de resultados; ver la figura 2",
     },
-    summary: {
-      en: "Resisted sprint training improved overground sprinting, jump performance, and force-time measures in male youth hockey players.",
-      es: "El entrenamiento de sprint con resistencia mejoró la carrera en superficie, el salto y las medidas de fuerza-tiempo en jugadores juveniles de hockey.",
-    },
-    imageAlt: {
-      en: "Before-and-after plots for jump height, peak force, peak power, and broad jump distance in three youth hockey training groups.",
-      es: "Gráficas antes y después de la altura de salto, fuerza máxima, potencia máxima y salto horizontal en tres grupos de hockey juvenil.",
-    },
-  },
-  {
-    id: "nmd-cpet-recovery",
-    year: "2025",
-    title:
-      "Cardiopulmonary Recovery After Maximal Exercise in Individuals with Neuromuscular Disease and Limited Mobility",
-    journal: "Journal of Clinical Medicine · Blumberg et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/40565934/",
-    image: "/selected-papers/nmd-cpet-recovery-figure-1.jpg",
-    imageWidth: 696,
-    imageHeight: 543,
-    figureHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12194694/#jcm-14-04190-f001",
-    figureLabel: { en: "Figure 1", es: "Figura 1" },
-    figureCredit: "Blumberg et al., Journal of Clinical Medicine (2025)",
-    license: "CC BY 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by/4.0/",
-    focus: {
-      en: "CPET · Neuromuscular disease",
-      es: "CPET · Enfermedad neuromuscular",
-    },
-    summary: {
-      en: "In this clinical study, recovery after CPET revealed differences that peak exercise values alone may miss.",
-      es: "En este estudio clínico, la recuperación después de la CPET mostró diferencias que no se observan al considerar solo los valores máximos.",
-    },
-    imageAlt: {
-      en: "Recovery curves for oxygen uptake, heart rate, ventilation, carbon dioxide production, and oxygen pulse after maximal exercise.",
-      es: "Curvas de recuperación del consumo de oxígeno, frecuencia cardiaca, ventilación, producción de dióxido de carbono y pulso de oxígeno.",
-    },
+    sourceHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13184684/#F2",
   },
   {
     id: "athlete-ecg-lvh",
     year: "2026",
-    title:
-      "Sex-Specific Electrocardiographic Criteria for Left Ventricular Hypertrophy in Young Athletes",
+    role: "first",
+    question: {
+      en: "How does ECG voltage vary by sex in young athletes?",
+      es: "¿Cómo varía el voltaje del ECG según el sexo en deportistas jóvenes?",
+    },
+    title: "Sex-Specific Electrocardiographic Criteria for Left Ventricular Hypertrophy in Young Athletes",
     journal: "Heart Rhythm · Montalvo et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/40358569/",
-    figureCredit: "Montalvo et al., Heart Rhythm (2026)",
-    originalVisual: "ecg",
-    focus: {
-      en: "ECG · Sex-specific LVH screening",
-      es: "ECG · Detección de HVI específica por sexo",
+    doi: "10.1016/j.hrthm.2025.03.162",
+    focus: { en: "Sports cardiology · ECG screening", es: "Cardiología deportiva · Evaluación con ECG" },
+    design: {
+      en: "Retrospective analysis of digital ECGs from 9,254 athletes aged 12–35.",
+      es: "Análisis retrospectivo de los ECG digitales de 9254 deportistas de 12 a 35 años.",
     },
-    summary: {
-      en: "In 9,254 young athletes, sex was the strongest practical modifier of QRS voltage; the study proposes separate screening thresholds for women and men.",
-      es: "En 9,254 deportistas jóvenes, el sexo fue el modificador práctico más importante del voltaje QRS; el estudio propone umbrales distintos para mujeres y hombres.",
+    result: {
+      en: "QRS voltages were higher in males, which supports separate thresholds by sex. Voltage alone cannot diagnose left ventricular hypertrophy.",
+      es: "Los voltajes del QRS fueron más altos en los varones, lo que respalda umbrales distintos por sexo. El voltaje por sí solo no permite diagnosticar hipertrofia ventricular izquierda.",
     },
-    imageAlt: {
-      en: "Visual summary of proposed sex-specific Sokolow-Lyon and limb-lead QRS voltage thresholds for left ventricular hypertrophy screening in young athletes.",
-      es: "Resumen visual de los umbrales QRS de Sokolow-Lyon y derivaciones de miembros, específicos por sexo, propuestos para detectar hipertrofia ventricular izquierda en deportistas jóvenes.",
+    table: {
+      title: { en: "Proposed thresholds (99th percentile)", es: "Umbrales propuestos (percentil 99)" },
+      head: [{ en: "Criterion", es: "Criterio" }, { en: "Male", es: "Varones" }, { en: "Female", es: "Mujeres" }],
+      rows: [
+        [same("Sokolow–Lyon"), { en: ">6.8 mV", es: ">6,8 mV" }, { en: ">4.7 mV", es: ">4,7 mV" }],
+        [{ en: "Limb-lead score", es: "Derivaciones de miembros" }, { en: ">2.3 mV", es: ">2,3 mV" }, { en: ">1.9 mV", es: ">1,9 mV" }],
+      ],
     },
+    source: { en: "Values from the abstract", es: "Valores del resumen" },
   },
   {
-    id: "my-heart-counts",
+    id: "nmd-cpet-recovery",
+    year: "2025",
+    role: "coauthor",
+    question: {
+      en: "How quickly does oxygen uptake fall after exercise?",
+      es: "¿Cuánto tarda en bajar el consumo de oxígeno tras el ejercicio?",
+    },
+    title: "Cardiopulmonary Recovery After Maximal Exercise in Individuals with Neuromuscular Disease and Limited Mobility",
+    journal: "Journal of Clinical Medicine · Blumberg et al.",
+    doi: "10.3390/jcm14124190",
+    focus: { en: "Exercise testing · Neuromuscular disease", es: "Prueba de esfuerzo · Enfermedad neuromuscular" },
+    // Table 3 reports the analyzed groups and medians. The abstract gives recruitment counts and means.
+    design: {
+      en: "Maximal cardiopulmonary exercise tests in 32 people with neuromuscular disease and 15 healthy controls.",
+      es: "Pruebas cardiopulmonares de esfuerzo máximo en 32 personas con enfermedad neuromuscular y 15 personas sanas.",
+    },
+    result: {
+      en: "Oxygen uptake took a median of 90 seconds to fall to half its peak in people with neuromuscular disease and 60 seconds in controls (p = 0.02).",
+      es: "El consumo de oxígeno tardó una mediana de 90 segundos en bajar a la mitad de su valor pico en las personas con enfermedad neuromuscular y de 60 segundos en las personas sanas (p = 0,02).",
+    },
+    chart: {
+      title: { en: "Seconds to half of peak oxygen uptake", es: "Segundos hasta la mitad del consumo pico de oxígeno" },
+      max: 240,
+      rows: [
+        { label: { en: "Neuromuscular disease", es: "Enfermedad neuromuscular" }, value: 90, low: 50, high: 210, text: same("90 (50–210)"), emphasis: true },
+        { label: { en: "Healthy controls", es: "Personas sanas" }, value: 60, low: 30, high: 180, text: same("60 (30–180)") },
+      ],
+    },
+    source: { en: "Median and full range. Redrawn from Table 3", es: "Mediana e intervalo completo. Elaborado con datos de la tabla 3" },
+    sourceHref: "https://www.mdpi.com/2077-0383/14/12/4190",
+  },
+  {
+    id: "basketball-monitoring",
     year: "2026",
+    role: "last",
+    question: {
+      en: "Can jump and strength tests predict basketball results?",
+      es: "¿Pueden las pruebas de salto y fuerza predecir los resultados en baloncesto?",
+    },
     title:
-      "Design and Rationale of the My Heart Counts Cardiovascular Health Study: A Large-Scale, Fully Digital Biobank, and Randomized Trial of Large Language Model-Driven Coaching of Physical Activity",
-    journal: "American Journal of Preventive Cardiology · Schmiedmayer et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/42395096/",
-    figureCredit:
-      "Schmiedmayer et al., American Journal of Preventive Cardiology (2026)",
-    originalVisual: "digital",
-    focus: {
-      en: "Digital health · Language-model coaching",
-      es: "Salud digital · Orientación con modelos de lenguaje",
+      "Longitudinal Changes in Countermovement Jump and Isometric Mid-Thigh Pull Metrics and Their Relationship With On-Court Basketball Performance in Elite Female Collegiate Basketball Players",
+    journal: "Journal of Strength and Conditioning Research · Aguila Camacho et al.",
+    doi: "10.1519/JSC.0000000000005468",
+    focus: { en: "Sports performance · Athlete monitoring", es: "Rendimiento deportivo · Seguimiento de deportistas" },
+    design: {
+      en: "18 collegiate women tested over 33 weeks, with results linked to 24 games.",
+      es: "18 jugadoras universitarias evaluadas durante 33 semanas, con resultados vinculados a 24 partidos.",
     },
-    summary: {
-      en: "The protocol tests language-model coaching for physical activity inside a fully digital cardiovascular biobank and randomized trial.",
-      es: "El protocolo evalúa la orientación con modelos de lenguaje para la actividad física dentro de un biobanco cardiovascular y ensayo aleatorizado completamente digitales.",
+    result: {
+      en: "One jump measure, the modified reactive strength index, was related to point differential. No single test predicted game results well.",
+      es: "Una medida del salto, el índice de fuerza reactiva modificado, se relacionó con la diferencia de puntos. Ninguna prueba por sí sola predijo bien los resultados.",
     },
-    imageAlt: {
-      en: "Diagram of the My Heart Counts app linking autonomous trials, language-model coaching, health dashboards, a digital biobank, and bilingual access.",
-      es: "Diagrama de la app My Heart Counts que integra ensayos autónomos, orientación con modelos de lenguaje, paneles de salud, un biobanco digital y acceso bilingüe.",
+    table: {
+      title: { en: "Link with point differential", es: "Relación con la diferencia de puntos" },
+      rows: [
+        [{ en: "Reactive strength index", es: "Índice de fuerza reactiva" }, { en: "ρ = 0.46 (p = 0.024)", es: "ρ = 0,46 (p = 0,024)" }],
+        [{ en: "Variance predicted by any one test", es: "Varianza predicha por una sola prueba" }, { en: "4% or less", es: "4 % o menos" }],
+      ],
     },
+    source: { en: "Values from the abstract; prediction was cross-validated", es: "Valores del resumen; predicción con validación cruzada" },
   },
   {
     id: "carotid-shear-stress",
     year: "2022",
+    role: "first",
+    question: {
+      en: "Which exercises produce the most carotid shear stress?",
+      es: "¿Qué ejercicios generan más esfuerzo de cizallamiento en la carótida?",
+    },
     title:
       "Differences in Blood Flow Patterns and Endothelial Shear Stress at the Carotid Artery Using Different Exercise Modalities and Intensities",
     journal: "Frontiers in Physiology · Montalvo et al.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/35620608/",
-    image: "/selected-papers/carotid-shear-stress-figure-3.jpg",
-    imageWidth: 700,
-    imageHeight: 445,
-    figureHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9127153/#F3",
-    figureLabel: { en: "Figure 3", es: "Figura 3" },
-    figureCredit: "Montalvo et al., Frontiers in Physiology (2022)",
-    license: "CC BY 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by/4.0/",
-    focus: {
-      en: "Vascular physiology · Carotid shear stress",
-      es: "Fisiología vascular · Estrés de cizallamiento carotídeo",
+    doi: "10.3389/fphys.2022.857816",
+    focus: { en: "Vascular physiology · Carotid blood flow", es: "Fisiología vascular · Flujo sanguíneo carotídeo" },
+    design: {
+      en: "14 young adults completed six exercises at three intensities, with ultrasound of the carotid artery.",
+      es: "14 adultos jóvenes realizaron seis ejercicios a tres intensidades, con ecografía de la arteria carótida.",
     },
-    summary: {
-      en: "Exercise mode and intensity produced distinct carotid blood-flow and endothelial shear-stress patterns in this first-author study.",
-      es: "En este estudio como primer autor, la modalidad y la intensidad del ejercicio produjeron patrones distintos de flujo carotídeo y estrés de cizallamiento endotelial.",
+    result: {
+      en: "High-intensity treadmill exercise produced the highest estimated shear stress. It was significantly higher than every other high-intensity exercise except cycling.",
+      es: "El ejercicio de alta intensidad en cinta generó el mayor esfuerzo de cizallamiento estimado. Fue significativamente mayor que en los demás ejercicios de alta intensidad, excepto el ciclismo.",
     },
-    imageAlt: {
-      en: "Boxplots comparing carotid endothelial shear stress at rest and at three intensities across six exercise modalities.",
-      es: "Diagramas de caja que comparan el estrés de cizallamiento endotelial carotídeo en reposo y a tres intensidades en seis modalidades de ejercicio.",
+    chart: {
+      title: { en: "Shear stress at high intensity (dynes/cm²)", es: "Esfuerzo de cizallamiento a alta intensidad (dinas/cm²)" },
+      max: 105,
+      rows: [
+        { label: { en: "Treadmill", es: "Cinta" }, value: 84.7, low: 75, high: 94.4, text: { en: "84.7 ± 9.7", es: "84,7 ± 9,7" }, emphasis: true },
+        { label: { en: "Cycling", es: "Ciclismo" }, value: 77.5, low: 57.2, high: 97.8, text: { en: "77.5 ± 20.3", es: "77,5 ± 20,3" } },
+        { label: { en: "Arm cycling", es: "Ergómetro de brazos" }, value: 57.8, low: 37.1, high: 78.5, text: { en: "57.8 ± 20.7", es: "57,8 ± 20,7" } },
+        { label: { en: "Squat", es: "Sentadilla" }, value: 56.8, low: 43.2, high: 70.4, text: { en: "56.8 ± 13.6", es: "56,8 ± 13,6" } },
+        { label: { en: "Biceps curl", es: "Curl de bíceps" }, value: 50.7, low: 36, high: 65.4, text: { en: "50.7 ± 14.7", es: "50,7 ± 14,7" } },
+        { label: { en: "Bench press", es: "Press de banca" }, value: 45.6, low: 31.9, high: 59.3, text: { en: "45.6 ± 13.7", es: "45,6 ± 13,7" } },
+      ],
     },
+    source: { en: "Mean ± SD. Redrawn from Table 2", es: "Media ± DE. Elaborado con datos de la tabla 2" },
+    sourceHref: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9127153/#T2",
+  },
+  {
+    id: "my-heart-counts",
+    year: "2026",
+    role: "coauthor",
+    question: {
+      en: "Can personalized messages increase daily steps?",
+      es: "¿Pueden los mensajes personalizados aumentar los pasos diarios?",
+    },
+    title:
+      "Design and Rationale of the My Heart Counts Cardiovascular Health Study: A Large-Scale, Fully Digital Biobank, and Randomized Trial of Large Language Model-Driven Coaching of Physical Activity",
+    journal: "American Journal of Preventive Cardiology · Schmiedmayer et al.",
+    doi: "10.1016/j.ajpc.2026.101565",
+    focus: { en: "Digital health · Trial protocol", es: "Salud digital · Protocolo de ensayo clínico" },
+    design: {
+      en: "Randomized crossover trial within a smartphone cohort study. Each participant receives both types of message in separate periods.",
+      es: "Ensayo cruzado y aleatorizado dentro de un estudio de cohorte con teléfonos inteligentes. Cada participante recibe ambos tipos de mensaje en periodos distintos.",
+    },
+    result: {
+      en: "No results yet. Recruitment began in March 2026 and was ongoing when the protocol was published.",
+      es: "Aún no hay resultados. El reclutamiento comenzó en marzo de 2026 y seguía abierto cuando se publicó el protocolo.",
+    },
+    table: {
+      title: { en: "Trial at a glance", es: "El ensayo en breve" },
+      rows: [
+        [{ en: "Comparison", es: "Comparación" }, { en: "Language-model vs. generic messages", es: "Mensajes de un modelo de lenguaje frente a genéricos" }],
+        [{ en: "Main outcome", es: "Variable principal" }, { en: "Change in daily steps", es: "Cambio en los pasos diarios" }],
+        [{ en: "Enrollment target", es: "Meta de inclusión" }, { en: "15,000 adults, US and UK", es: "15 000 adultos, EE. UU. y Reino Unido" }],
+      ],
+    },
+    source: { en: "Details from the abstract", es: "Datos del resumen" },
   },
 ];
 
 const selectedCopy = {
   en: {
-    eyebrow: "Selected papers",
-    title: "Papers that show the direction of my work.",
-    intro:
-      "I chose these studies because each marks a change in the questions I asked, the populations I worked with, or the scale of the data.",
-    figureAction: "Open the full figure",
-    reproduced: "reproduced from",
-    original: "Original visual summary based on",
-    licenseConnector: "under",
-    paperAction: "View paper",
+    title: "Selected papers",
+    design: "Design",
+    result: "Result",
+    source: "source",
+    roles: { first: "First author", last: "Last author", coauthor: "Coauthor" },
     newTab: "opens in a new tab",
-    archiveAction: "Browse the complete publication record",
+    cv: "Full CV (PDF)",
+    all: `Browse all ${totalPublicationCount} records`,
+    authorship: `First author on ${firstAuthorCount} and last author on ${lastAuthorCount} of the ${articleCount} articles.`,
+    categories: {
+      "peer-reviewed": "peer-reviewed articles",
+      preprints: "preprints",
+      abstracts: "conference abstracts and proceedings",
+    },
   },
   es: {
-    eyebrow: "Trabajos seleccionados",
-    title: "Trabajos que muestran el rumbo de mi investigación.",
-    intro:
-      "Elegí estos estudios porque cada uno marca un cambio en las preguntas, las poblaciones o la escala de los datos de mi investigación.",
-    figureAction: "Abrir la figura completa",
-    reproduced: "reproducida de",
-    original: "Resumen visual original basado en",
-    licenseConnector: "bajo",
-    paperAction: "Ver artículo",
+    title: "Trabajos seleccionados",
+    design: "Diseño",
+    result: "Resultado",
+    source: "fuente",
+    roles: { first: "Primer autor", last: "Último autor", coauthor: "Coautor" },
     newTab: "se abre en una pestaña nueva",
-    archiveAction: "Consultar el registro completo de publicaciones",
+    cv: "CV completo (PDF)",
+    all: `Consultar los ${totalPublicationCount} registros`,
+    authorship: `Primer autor en ${firstAuthorCount} y último autor en ${lastAuthorCount} de los ${articleCount} artículos.`,
+    categories: {
+      "peer-reviewed": "artículos revisados por pares",
+      preprints: "prepublicaciones",
+      abstracts: "resúmenes y actas de congresos",
+    },
   },
 } as const;
 
-export function SelectedPapers({ locale }: { locale: Locale }) {
+export function SelectedPapers({ locale, cv }: { locale: Locale; cv: string }) {
   const copy = selectedCopy[locale];
+  // The publications page and research updates cover accepted work awaiting publication.
+  const counts = publicationGroups
+    .filter(group => group.id !== "accepted")
+    .map(({ id, items }) => `${items.length} ${copy.categories[id]}`);
 
   return (
-    <section className="selected-papers" aria-labelledby="selected-papers-title">
+    <section id="selected-papers" className="selected-papers" aria-labelledby="selected-papers-title">
       <header className="selected-papers-heading">
         <div>
-          <span className="eyebrow">{copy.eyebrow}</span>
           <h2 id="selected-papers-title">{copy.title}</h2>
+          <p>{new Intl.ListFormat(locale).format(counts)}. {copy.authorship}</p>
         </div>
-        <p>{copy.intro}</p>
+        <div className="selected-papers-actions">
+          <a href={locale === "es" ? "/es/publications" : "/publications"}>{copy.all} <ArrowRight aria-hidden="true" /></a>
+          <a href={cv} download><Download aria-hidden="true" /> {copy.cv}</a>
+        </div>
       </header>
 
       <div className="selected-paper-grid">
         {selectedPapers.map((paper) => (
-          <article className="selected-paper-card" key={paper.id}>
-            <figure className="selected-paper-figure">
-              {paper.originalVisual === "digital" ? (
-                <div
-                  className="selected-paper-original-visual"
-                  role="img"
-                  aria-label={paper.imageAlt[locale]}
-                >
-                  <div className="digital-inputs">
-                    <span>{locale === "es" ? "Dispositivos" : "Wearables"}</span>
-                    <span>{locale === "es" ? "Datos clínicos" : "Clinical data"}</span>
-                    <span>{locale === "es" ? "Encuestas" : "Surveys"}</span>
-                  </div>
-                  <div className="digital-phone">
-                    <small>My Heart Counts</small>
-                    <strong>{locale === "es" ? "Biobanco digital" : "Digital biobank"}</strong>
-                    <i aria-hidden="true" />
-                  </div>
-                  <div className="digital-outputs">
-                    <span>{locale === "es" ? "Orientación con LLM" : "LLM coaching"}</span>
-                    <span>{locale === "es" ? "Inglés + español" : "English + Spanish"}</span>
-                  </div>
-                </div>
-              ) : paper.originalVisual === "ecg" ? (
-                <div
-                  className="selected-paper-ecg-visual"
-                  role="img"
-                  aria-label={paper.imageAlt[locale]}
-                >
-                  <div className="ecg-visual-intro">
-                    <small>{locale === "es" ? "9,254 deportistas" : "9,254 athletes"}</small>
-                    <strong>
-                      {locale === "es" ? "Umbrales QRS por sexo" : "Sex-specific QRS thresholds"}
-                    </strong>
-                  </div>
-                  <div className="ecg-threshold-group ecg-threshold-sl">
-                    <span>Sokolow–Lyon</span>
-                    <div>
-                      <b>{locale === "es" ? "Hombres" : "Men"}</b><i /><em>&gt;6.8 mV</em>
-                    </div>
-                    <div>
-                      <b>{locale === "es" ? "Mujeres" : "Women"}</b><i /><em>&gt;4.7 mV</em>
-                    </div>
-                  </div>
-                  <div className="ecg-threshold-group ecg-threshold-limb">
-                    <span>{locale === "es" ? "Derivaciones de miembros" : "Limb-lead score"}</span>
-                    <div>
-                      <b>{locale === "es" ? "Hombres" : "Men"}</b><i /><em>&gt;2.3 mV</em>
-                    </div>
-                    <div>
-                      <b>{locale === "es" ? "Mujeres" : "Women"}</b><i /><em>&gt;1.9 mV</em>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <a
-                  href={paper.figureHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${copy.figureAction}: ${paper.figureLabel?.[locale]} — ${paper.title}`}
-                >
-                  {/* These credited research figures are local, lazy-loaded assets with fixed dimensions. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={paper.image}
-                    alt={paper.imageAlt[locale]}
-                    width={paper.imageWidth}
-                    height={paper.imageHeight}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              )}
-              <figcaption>
-                {paper.originalVisual ? (
-                  <>
-                    {copy.original}{" "}
-                    <a href={paper.href} target="_blank" rel="noreferrer">
-                      {paper.figureCredit}
-                    </a>
-                    .
-                  </>
-                ) : (
-                  <>
-                    <a href={paper.figureHref} target="_blank" rel="noreferrer">
-                      {paper.figureLabel?.[locale]}
-                    </a>{" "}
-                    {copy.reproduced} {paper.figureCredit} {copy.licenseConnector}{" "}
-                    <a href={paper.licenseHref} target="_blank" rel="noreferrer">
-                      {paper.license}
-                    </a>
-                    .
-                  </>
-                )}
-              </figcaption>
-            </figure>
-
-            <div className="selected-paper-body">
+          <article className="selected-paper-card" id={paper.id} key={paper.id} tabIndex={-1}>
+            <div className="selected-paper-summary">
               <div className="selected-paper-meta">
                 <span>{paper.focus[locale]}</span>
                 <time dateTime={paper.year}>{paper.year}</time>
               </div>
-              <h3>{paper.title}</h3>
-              <p>{paper.summary[locale]}</p>
-              <span className="selected-paper-journal">{paper.journal}</span>
-              <a
-                className="selected-paper-link"
-                href={paper.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${copy.paperAction}: ${paper.title}`}
-              >
-                {copy.paperAction} {externalIcon}
-                <span className="sr-only">({copy.newTab})</span>
-              </a>
+              <h3>{paper.question[locale]}</h3>
+              <dl>
+                <div><dt>{copy.design}</dt><dd>{paper.design[locale]}</dd></div>
+                <div><dt>{copy.result}</dt><dd>{paper.result[locale]}</dd></div>
+              </dl>
+            </div>
+            <figure className="selected-paper-figure">
+              {paper.chart && (
+                <ResultChart title={paper.chart.title[locale]} max={paper.chart.max} rows={paper.chart.rows} locale={locale} />
+              )}
+              {paper.table && (
+                <table className="result-table">
+                  <caption>{paper.table.title[locale]}</caption>
+                  {paper.table.head && (
+                    <thead><tr>{paper.table.head.map(cell => <th scope="col" key={cell.en}>{cell[locale]}</th>)}</tr></thead>
+                  )}
+                  <tbody>
+                    {paper.table.rows.map(([label, ...cells]) => (
+                      <tr key={label.en}>
+                        <th scope="row">{label[locale]}</th>
+                        {cells.map(cell => <td key={cell.en}>{cell[locale]}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              <figcaption>
+                {paper.source[locale]}
+                {paper.sourceHref && (
+                  <> (<a href={paper.sourceHref} target="_blank" rel="noreferrer">{copy.source}<span className="sr-only"> ({copy.newTab})</span></a>)</>
+                )}
+                .
+              </figcaption>
+            </figure>
+            <div className="selected-paper-body">
+              <cite lang="en">{paper.title}</cite>
+              <span lang="en" className="selected-paper-journal">{paper.journal}</span>
+              <div className="publication-meta">
+                <span className="role-label">{copy.roles[paper.role]}</span>
+                <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" aria-label={`DOI · ${paper.title} (${copy.newTab})`}>
+                  doi:{paper.doi} <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </article>
         ))}
       </div>
-
-      <a className="selected-papers-jump" href="#complete-publication-record">
-        {copy.archiveAction} <span aria-hidden="true">↓</span>
-      </a>
     </section>
   );
 }

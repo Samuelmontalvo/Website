@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
   },
   description:
-    "Investigación en MoTrPAC, rendimiento deportivo, CPET, ECG, fisiología clínica del ejercicio y herramientas con IA.",
+    "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
   keywords: [
     "medicina personalizada del ejercicio",
     "fisiología clínica del ejercicio",
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     title: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
     description:
-      "Investigación en MoTrPAC, rendimiento deportivo, CPET, ECG, fisiología clínica del ejercicio y herramientas con IA.",
+      "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
     url: "https://www.samuelmontalvo.com/es",
     siteName: "Samuel Montalvo, PhD",
     images: [
       {
-        url: "/og.png",
-        width: 1536,
-        height: 1024,
+        url: "/og.jpg",
+        width: 1200,
+        height: 800,
         alt: "Vista previa del sitio de investigación de Samuel Montalvo",
       },
     ],
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
     description:
-      "Investigación en MoTrPAC, rendimiento deportivo, CPET, ECG, fisiología clínica del ejercicio y herramientas con IA.",
-    images: ["/og.png"],
+      "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
+    images: ["/og.jpg"],
   },
 };
 

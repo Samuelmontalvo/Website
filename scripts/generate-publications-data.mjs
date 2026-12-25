@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const [cvPath, outputPath] = process.argv.slice(2);
 
@@ -8,61 +9,49 @@ if (!cvPath || !outputPath) {
   );
 }
 
-const cv = readFileSync(cvPath, "utf8");
-const publicationSection = cv
-  .split("## Publications\n")[1]
-  ?.split("\n## Teaching")[0];
+const cv = readFileSync(cvPath, "utf8").replaceAll("\r\n", "\n");
+const publicationSection = cv.split("## Publications\n")[1]?.split("\n## ")[0];
+if (!publicationSection) throw new Error("The CV does not contain a Publications section.");
 
-if (!publicationSection) {
-  throw new Error("The CV does not contain a Publications section.");
-}
-
-const rawGroups = {
-  peerReviewed: [],
-  preprints: [],
-  abstracts: [],
-};
-
-let activeGroup = "";
-
+const groupMetadata = [
+  ["peer-reviewed", "Peer-reviewed publications", "Peer-Reviewed Publications"],
+  ["preprints", "Preprints", "Preprints"],
+  ["abstracts", "Conference abstracts and proceedings", "Conference Abstracts and Proceedings"],
+  ["accepted", "Accepted manuscripts", "Manuscripts"],
+];
+const rawGroups = new Map(groupMetadata.map(([id]) => [id, []]));
+let activeGroup;
 for (const line of publicationSection.split("\n")) {
-  if (line === "### Peer-Reviewed Publications") activeGroup = "peerReviewed";
-  if (line === "### Preprints") activeGroup = "preprints";
-  if (line === "### Published Abstracts") activeGroup = "abstracts";
-
-  if (!/^\d+\. /.test(line) || !activeGroup) continue;
-
-  let citation = line.replace(/^\d+\. /, "").replaceAll("**", "");
-  const linkedSource = citation.match(/\s+(https?:\/\/\S+)$/);
-  const sourceHref = linkedSource?.[1] ?? "";
-
-  if (linkedSource?.index !== undefined) {
-    citation = citation.slice(0, linkedSource.index).trim();
+  if (line.startsWith("### ")) {
+    const heading = line.slice(4).trim();
+    activeGroup = heading === "Published Abstracts" ? "abstracts"
+      : groupMetadata.find(([, , title]) => title === heading)?.[0];
+    if (!activeGroup) throw new Error(`Unknown CV publication category: ${heading}`);
+    continue;
   }
-
-  rawGroups[activeGroup].push({
-    year: citation.match(/\((\d{4})\)/)?.[1] ?? "",
-    citation,
-    sourceHref,
-  });
+  if (!/^\d+\. /.test(line)) continue;
+  if (!activeGroup) throw new Error("Missing CV publication category.");
+  let citation = line.replace(/^\d+\. /, "").replaceAll("**", "").trim();
+  // The CV places a manuscript's status after its URL. Only publish accepted work.
+  if (activeGroup === "accepted") {
+    if (!citation.endsWith(" [Accepted]")) throw new Error("Check manuscript status before publishing.");
+    citation = citation.slice(0, -" [Accepted]".length);
+  }
+  const sourceHref = citation.match(/\s+(https?:\/\/\S+)$/)?.[1] ?? "";
+  if (sourceHref) citation = citation.slice(0, -sourceHref.length).trim();
+  // Conference dates may include a month and day range, e.g. (2018, July 11–14).
+  const year = citation.match(/\((\d{4})(?:, [^)]+)?\)/)?.[1];
+  if (!year) throw new Error(`Missing publication year: ${citation}`);
+  rawGroups.get(activeGroup).push({ year, citation, sourceHref });
 }
-
-rawGroups.peerReviewed.unshift(
-  {
-    year: "2026",
-    citation:
-      "Edwards, A., Rowlett, M., Jerazano Mora, J. M., Schoenfeld, B. J., & Montalvo, S. (2026). Sleep: The Overlooked Pillar of Muscle Hypertrophy—A Critical Review of Mechanistic and Observational Evidence. Strength & Conditioning Journal. Advance online publication.",
-    sourceHref: "https://doi.org/10.1519/SSC.0000000000001000",
-  },
-  {
-    year: "2026",
-    citation:
-      "Cabarkapa, D., Yang, Y., Montalvo, S., Ríos-Gallardo, P. T., Camacho, A. A., & Munce, T. A. (2026). Relationships Between Isometric Shoulder Strength and Three-Point Shooting Accuracy in Male Basketball Players. Journal of Strength and Conditioning Research. Advance online publication.",
-    sourceHref: "https://doi.org/10.1519/JSC.0000000000005616",
-  },
-);
 
 const pubmedMatches = [
+  ["Comparison of Right Bundle Branch Block Diagnostic Criteria", "43200194"],
+  ["Off-Ice Associations With Skating Performance", "43117886"],
+  ["Citrulline Malate Ingestion Enhances Muscular Performance", "43070796"],
+  ["Multi-omic cardiac adaptation to exercise training", "43134289"],
+  ["Normative Values for QRS Duration in Athletes", "42988237"],
+  ["A nonexercise equation to predict VO2 peak in chronic heart failure", "42863622"],
   ["Relationships Between Isometric Shoulder Strength", "42580351"],
   ["Design and rationale of the My Heart Counts", "42395096"],
   ["Longitudinal Changes in Countermovement Jump", "42155075"],
@@ -160,7 +149,7 @@ function resolvedSource(publication, groupKey) {
   const override = directSourceOverrides.find(([needle]) =>
     publication.citation.toLowerCase().includes(needle.toLowerCase()),
   );
-  const href = override?.[1] ?? publication.sourceHref;
+  const href = publication.sourceHref || override?.[1];
 
   if (href) {
     return {
@@ -169,33 +158,43 @@ function resolvedSource(publication, groupKey) {
     };
   }
 
+  const title = publication.citation.match(/\(\d{4}, [^)]+\)\. (.+?) \[(?:Poster|Conference) presentation\]/)?.[1];
   return {
-    href: `https://scholar.google.com/scholar?q=${encodeURIComponent(publication.citation)}`,
+    href: `https://scholar.google.com/scholar?q=${encodeURIComponent(title ?? publication.citation)}`,
     label: "Google Scholar",
   };
 }
 
-const groupMetadata = [
-  ["peer-reviewed", "Peer-reviewed publications", "peerReviewed", true],
-  ["preprints", "Preprints", "preprints", true],
-  ["abstracts", "Published abstracts & proceedings", "abstracts", false],
-];
+// Preserve existing citation anchors when a CV revision changes order or pagination.
+// The current CV alone determines membership, citation text and publication status.
+const previous = new URL("../app/publications-data.ts", import.meta.url);
+const ids = new Map();
+if (existsSync(previous)) {
+  const json = readFileSync(previous, "utf8").split("export const publicationGroups = ")[1].split(" as const;")[0];
+  for (const group of JSON.parse(json)) {
+    for (const item of group.items) {
+      ids.set(item.href, item.id);
+      ids.set(item.citation, item.id);
+    }
+  }
+}
 
-const publicationGroups = groupMetadata.map(
-  ([id, label, dataKey, initiallyOpen]) => ({
-    id,
-    label,
-    initiallyOpen,
-    items: rawGroups[dataKey].map((publication, index) => ({
-      id: `${id}-${index + 1}`,
-      year: publication.year,
-      citation: publication.citation,
-      ...resolvedSource(publication, dataKey),
-    })),
-  }),
-);
+const seen = new Set();
+const publicationGroups = groupMetadata.map(([id, label]) => {
+  const items = rawGroups.get(id).map(publication => {
+    const { year, citation } = publication;
+    const source = resolvedSource(publication, id);
+    const key = ids.get(source.href) ?? ids.get(citation) ??
+      `${id}-${createHash("sha256").update(source.href).digest("hex").slice(0, 12)}`;
+    if (seen.has(key)) throw new Error(`Duplicate publication: ${citation}`);
+    seen.add(key);
+    return { id: key, year, citation, ...source };
+  });
+  items.sort((a, b) => b.year.localeCompare(a.year));
+  return { id, label, initiallyOpen: id === "peer-reviewed" || id === "preprints", items };
+}).filter(group => group.items.length);
 
-const banner = `// Generated from the reconciled academic CV.\n// Refresh with: node scripts/generate-publications-data.mjs <cv-markdown> app/publications-data.ts\n\n`;
+const banner = `// Generated from the English academic CV with curated source links.\n// Refresh with: node scripts/generate-publications-data.mjs <cv-markdown> app/publications-data.ts\n\n`;
 const output = `${banner}export const publicationGroups = ${JSON.stringify(publicationGroups, null, 2)} as const;\n\nexport const totalPublicationCount = publicationGroups.reduce(\n  (total, group) => total + group.items.length,\n  0,\n);\n`;
 
 writeFileSync(outputPath, output);

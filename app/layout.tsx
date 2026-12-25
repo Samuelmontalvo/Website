@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | Samuel Montalvo, PhD",
   },
   description:
-    "Research in personalized exercise medicine through MoTrPAC, cardiopulmonary exercise testing, athlete ECG, and digital health.",
+    "Samuel Montalvo studies how people respond to exercise. Explore research on exercise physiology, sports cardiology and molecular responses, along with papers and software.",
   alternates: {
     canonical: "/",
     languages: {
@@ -41,16 +41,16 @@ export const metadata: Metadata = {
     type: "website",
     title: "Samuel Montalvo, PhD | Personalized Exercise Medicine",
     description:
-      "Research in personalized exercise medicine through MoTrPAC, cardiopulmonary exercise testing, athlete ECG, and digital health.",
+      "Samuel Montalvo studies how people respond to exercise. Explore research on exercise physiology, sports cardiology and molecular responses, along with papers and software.",
     url: "https://www.samuelmontalvo.com",
     siteName: "Samuel Montalvo, PhD",
     locale: "en_US",
     alternateLocale: ["es_US"],
     images: [
       {
-        url: "/og.png",
-        width: 1536,
-        height: 1024,
+        url: "/og.jpg",
+        width: 1200,
+        height: 800,
         alt: "Samuel Montalvo personal research website preview",
       },
     ],
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Samuel Montalvo, PhD | Personalized Exercise Medicine",
     description:
-      "Research in personalized exercise medicine through MoTrPAC, cardiopulmonary exercise testing, athlete ECG, and digital health.",
-    images: ["/og.png"],
+      "Samuel Montalvo studies how people respond to exercise. Explore research on exercise physiology, sports cardiology and molecular responses, along with papers and software.",
+    images: ["/og.jpg"],
   },
   icons: {
     icon: "/favicon.jpg",
@@ -78,7 +78,9 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+      </body>
     </html>
   );
 }
