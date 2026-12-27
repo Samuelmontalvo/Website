@@ -3,11 +3,12 @@ import { PortfolioPage } from "../page";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
+    absolute: "Samuel Montalvo, PhD | Biología del ejercicio",
   },
   description:
     "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
   keywords: [
+    "biología del ejercicio",
     "medicina personalizada del ejercicio",
     "fisiología clínica del ejercicio",
     "multiómica",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_US",
     alternateLocale: ["en_US"],
-    title: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
+    title: "Samuel Montalvo, PhD | Biología del ejercicio",
     description:
       "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
     url: "https://www.samuelmontalvo.com/es",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Samuel Montalvo, PhD | Medicina del ejercicio personalizada",
+    title: "Samuel Montalvo, PhD | Biología del ejercicio",
     description:
       "Samuel Montalvo investiga cómo responde el cuerpo al ejercicio. Explora sus estudios sobre fisiología, cardiología deportiva y cambios moleculares, y sus herramientas de investigación.",
     images: ["/og.jpg"],

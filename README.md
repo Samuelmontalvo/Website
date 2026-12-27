@@ -1,4 +1,4 @@
-# Samuel Montalvo — Personalized Exercise Medicine
+# Samuel Montalvo — Exercise Biology
 
 Source for [samuelmontalvo.com](https://www.samuelmontalvo.com/), Samuel
 Montalvo's bilingual research profile and tools portfolio.
@@ -10,9 +10,17 @@ result, author role and DOI. Charts are redrawn from values reported in each
 paper; keep the source note in step when editing them. The searchable list of
 all records is at `/publications` and `/es/publications`.
 
-The introduction animates for 1.85 seconds on a page load without a fragment.
-The decorative curves contain no participant data. All links work immediately.
-Reduced motion and direct links to sections skip the animation.
+A network behind the introduction links genes, proteins and metabolites to
+clinical measures. Color shows the type of data and size shows how many links a
+node has. It is an illustration: the links are generated and contain no study
+or participant data. To change it, edit and run
+`scripts/generate-network-layout.mjs`, which keeps nodes away from the text,
+portrait and color key. The motion uses CSS only, ends within 4.5 seconds and
+is skipped when a visitor prefers reduced motion.
+
+Every page ends with icons for the profiles listed in `app/site-footer.tsx`.
+The PubMed link is a search by full name or ORCID, because surname and initials
+also return other authors.
 
 ## Publication record
 
@@ -65,7 +73,8 @@ The existing public pages do not require application secrets or a database.
 | Location | Purpose |
 | --- | --- |
 | `app/page.tsx`, `app/es/page.tsx` | English profile and Spanish entry point |
-| `app/intro.tsx` | Opening animation, with motion settings in `app/globals.css` |
+| `app/exercise-network.tsx`, `app/network-layout.json` | Background network and its generated positions, with motion settings in `app/globals.css` |
+| `app/site-footer.tsx`, `app/profile-icons.tsx` | Profile links and icons on every page |
 | `app/project-areas.tsx` | Research areas and study links |
 | `app/selected-papers.tsx` | Selected papers and visual summaries |
 | `app/publications-data.ts` | Source records for the publication list and totals |
@@ -77,6 +86,7 @@ The existing public pages do not require application secrets or a database.
 | `app/navigation.tsx`, `app/mobile-menu.tsx` | Section tracking, language switch and mobile menu |
 | `public/` | Portraits, project images, and bilingual CV PDFs |
 | `tests/rendered-html.test.mjs` | Server-rendered page and asset checks |
+| `scripts/generate-network-layout.mjs` | Generates the background network's positions |
 | `scripts/generate-publications-data.mjs` | Optional publication-data generation from a separately supplied CV Markdown file |
 | `worker/`, `build/`, `vite.config.ts` | Vinext/Vite and Cloudflare Workers integration |
 | `.openai/hosting.json` | Existing Sites project identity and optional storage bindings |

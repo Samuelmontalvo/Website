@@ -31,11 +31,12 @@ test("server-renders the finished research profile", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /<title>Samuel Montalvo, PhD \| Personalized Exercise Medicine<\/title>/i,
+    /<title>Samuel Montalvo, PhD \| Exercise Biology<\/title>/i,
   );
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<h1>Samuel Montalvo<span>, PhD<\/span><\/h1>/);
-  assert.match(html, /Personalized exercise medicine/);
+  assert.match(html, /<div class="hero-kicker">Exercise biology<\/div>/);
+  assert.match(html, /<p>Exercise biology · Clinical exercise physiology/);
   assert.match(html, /Why do people respond differently to exercise/);
   assert.match(html, /MoTrPAC/);
   assert.match(html, /Sports performance/);
@@ -133,12 +134,13 @@ test("serves a complete Spanish translation with an English switch", async () =>
   const html = await response.text();
   assert.match(
     html,
-    /<title>Samuel Montalvo, PhD \| Medicina del ejercicio personalizada<\/title>/i,
+    /<title>Samuel Montalvo, PhD \| Biología del ejercicio<\/title>/i,
   );
   assert.match(html, /<html lang="es">/);
   assert.match(html, /<main lang="es">/);
   assert.match(html, /<h1>Samuel Montalvo<span>, PhD<\/span><\/h1>/);
-  assert.match(html, /Medicina del ejercicio personalizada/);
+  assert.match(html, /<div class="hero-kicker">Biología del ejercicio<\/div>/);
+  assert.match(html, /<p>Biología del ejercicio · Fisiología clínica del ejercicio/);
   assert.match(html, /Por qué respondemos de forma distinta al ejercicio/);
   assert.match(html, /Rendimiento deportivo/);
   assert.match(html, /prueba cardiopulmonar de ejercicio/);
@@ -191,6 +193,10 @@ test("section links and IDs are valid on every page", async () => {
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(person["@type"], "Person");
     assert.ok(person.sameAs.includes("https://orcid.org/0000-0003-3104-3428"));
+    // Every page ends with the profile icons. PubMed is a search, so it is not listed as a profile.
+    const profiles = [...html.split("<footer")[1].matchAll(/<a href="(https[^"]+)"[^>]*><span class="footer-icon"><svg[\s\S]*?<\/svg><\/span>([^<]+)<\/a>/g)];
+    assert.deepEqual(profiles.map(match => match[2]), ["Google Scholar", "PubMed", "ORCID", "Stanford", "GitHub", "LinkedIn", "ResearchGate"], pathname);
+    assert.deepEqual(person.sameAs, profiles.filter(match => match[2] !== "PubMed").map(match => match[1].replaceAll("&amp;", "&")));
     assert.ok((html.split("<footer")[0] + html.split("<footer")[1]).match(/<a [^>]*profiles\.stanford\.edu/g).length <= 2);
   }
 });
@@ -235,7 +241,18 @@ test("both languages link directly to the selected papers and full CV", async ()
     assert.deepEqual(links, ["projects", "publications", "tools", "about", "contact"]);
     const order = links.map(anchor => html.indexOf(`id="${anchor}"`));
     assert.ok(order.every((pos, i) => pos >= 0 && (!i || pos > order[i - 1])));
-    assert.match(html, /<canvas aria-hidden="true" class="intro-wave"/);
+    // The background network is labeled in the page's language and is drawn without client code.
+    const [, drawing, key] = html.match(/<div class="network" role="img" aria-label="[^"]+">(<svg[\s\S]*?<\/svg>)<p class="network-key">([\s\S]*?)<\/p><\/div>/);
+    for (const name of path === "/es"
+      ? ["VO₂ pico", "Fuerza", "Presión arterial", "ECG"]
+      : ["VO₂peak", "Strength", "Blood pressure", "ECG"]) {
+      assert.ok(drawing.includes(`>${name}</text>`), name);
+    }
+    assert.deepEqual([...key.matchAll(/<span class="(\w+)">([^<]+)<\/span>/g)].map(match => match.slice(1)), path === "/es"
+      ? [["gene", "Genes"], ["protein", "Proteínas"], ["metabolite", "Metabolitos"], ["clinical", "Medidas clínicas"]]
+      : [["gene", "Genes"], ["protein", "Proteins"], ["metabolite", "Metabolites"], ["clinical", "Clinical measures"]]);
+    assert.doesNotMatch(drawing, /NaN|undefined/);
+    assert.doesNotMatch(html, /<canvas/);
     assert.doesNotMatch(html, /role="search"|publication-(?:filters|row|group)|#complete-publication-record/);
     const heading = html.match(/<header class="selected-papers-heading">([\s\S]*?)<\/header>/)[1];
     assert.ok(heading.includes(path === "/es" ? 'href="/es/publications"' : 'href="/publications"'));

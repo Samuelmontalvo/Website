@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.samuelmontalvo.com"),
   title: {
-    default: "Samuel Montalvo, PhD | Personalized Exercise Medicine",
+    default: "Samuel Montalvo, PhD | Exercise Biology",
     template: "%s | Samuel Montalvo, PhD",
   },
   description:
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     },
   },
   keywords: [
+    "exercise biology",
     "personalized exercise medicine",
     "exercise physiology",
     "multi-omics",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Samuel Montalvo, PhD" }],
   openGraph: {
     type: "website",
-    title: "Samuel Montalvo, PhD | Personalized Exercise Medicine",
+    title: "Samuel Montalvo, PhD | Exercise Biology",
     description:
       "Samuel Montalvo studies how people respond to exercise. Explore research on exercise physiology, sports cardiology and molecular responses, along with papers and software.",
     url: "https://www.samuelmontalvo.com",
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Samuel Montalvo, PhD | Personalized Exercise Medicine",
+    title: "Samuel Montalvo, PhD | Exercise Biology",
     description:
       "Samuel Montalvo studies how people respond to exercise. Explore research on exercise physiology, sports cardiology and molecular responses, along with papers and software.",
     images: ["/og.jpg"],

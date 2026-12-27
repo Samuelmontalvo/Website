@@ -12,8 +12,8 @@ const person = {
   jobTitle: "Postdoctoral Scholar in Cardiovascular Medicine",
   affiliation: { "@type": "CollegeOrUniversity", name: "Stanford University School of Medicine" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "The University of Texas at El Paso" },
-  knowsAbout: ["Exercise physiology", "Cardiopulmonary exercise testing", "Sports cardiology", "Multi-omics", "Biomechanics"],
-  sameAs: profileLinks.map(link => link.href),
+  knowsAbout: ["Exercise biology", "Exercise physiology", "Cardiopulmonary exercise testing", "Sports cardiology", "Multi-omics", "Biomechanics"],
+  sameAs: profileLinks.filter(link => !link.search).map(link => link.href),
 };
 
 export function StructuredData() {

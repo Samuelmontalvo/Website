@@ -4,7 +4,7 @@ import { StructuredData } from "./structured-data";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Download } from "lucide-react";
 import { Navigation } from "./navigation";
 import { SiteFooter } from "./site-footer";
-import { Intro } from "./intro";
+import { ExerciseNetwork } from "./exercise-network";
 
 const externalIcon = <ArrowUpRight aria-hidden="true" />;
 const arrowIcon = <ArrowRight aria-hidden="true" />;
@@ -15,7 +15,7 @@ const pageCopy = {
   en: {
     skip: "Skip to content",
     hero: {
-      title: "Personalized exercise medicine",
+      title: "Exercise biology",
       role: "Postdoctoral Scholar in Cardiovascular Medicine",
       affiliation: "Stanford University School of Medicine",
       question: "Why do people respond differently to exercise?",
@@ -89,7 +89,7 @@ const pageCopy = {
   es: {
     skip: "Ir al contenido",
     hero: {
-      title: "Medicina del ejercicio personalizada",
+      title: "Biología del ejercicio",
       role: "Investigador posdoctoral en Medicina Cardiovascular",
       affiliation: "Facultad de Medicina de la Universidad de Stanford",
       question: "¿Por qué respondemos de forma distinta al ejercicio?",
@@ -609,7 +609,6 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
               </nav>
             </div>
             <div className="profile-card">
-              <Intro />
               <div className="portrait-frame">
                 {/* Pre-sized static portraits use the local 480w/800w source set. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -623,6 +622,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
+          <ExerciseNetwork locale={locale} />
         </header>
 
         <section className="research-section section-shell" id="projects">
@@ -720,7 +720,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
             </div>
           </div>
           <aside className="about-context" aria-label={locale === "es" ? "Afiliación y especialidad" : "Affiliation and expertise"}>
-            <div><span>{locale === "es" ? "Área" : "Focus"}</span><p>{locale === "es" ? "Fisiología clínica del ejercicio · Ciencias del deporte · Biomecánica" : "Clinical exercise physiology · Sport science · Biomechanics"}</p></div>
+            <div><span>{locale === "es" ? "Área" : "Focus"}</span><p>{locale === "es" ? "Biología del ejercicio · Fisiología clínica del ejercicio · Ciencias del deporte · Biomecánica" : "Exercise biology · Clinical exercise physiology · Sport science · Biomechanics"}</p></div>
             <div><span>{locale === "es" ? "Certificaciones" : "Credentials"}</span><p>CPSS,*D · CSCS,*D · ACSM-CEP</p></div>
           </aside>
         </section>
