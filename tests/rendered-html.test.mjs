@@ -302,12 +302,14 @@ test("about page covers biography, training, funding and service", async () => {
   const en = await page("/about");
   const es = await page("/es/about");
   for (const text of [
-    "<h1>From El Paso to Stanford</h1>", "<p>Exercise biology · Clinical exercise physiology", "Myocardial biology and bioinformatics",
+    "<h1>From El Paso to Stanford</h1>", "I was born in Ciudad Juárez, Chihuahua, Mexico",
+    "<p>Exercise biology · Clinical exercise physiology", "Myocardial biology and bioinformatics",
     "Loan Repayment Program award (LRP-REACH)", "From Molecules to Movement, Henan Polytechnic University", "2020 Stanford PRISM cohort",
     "Senior Editor, Journal of Strength and Conditioning Research", "samuel-montalvo-cv.pdf?v=20261225b",
   ]) assert.ok(en.includes(text), text);
   for (const text of [
-    "<h1>De El Paso a Stanford</h1>", "<p>Biología del ejercicio · Fisiología clínica del ejercicio", "Formación académica",
+    "<h1>De El Paso a Stanford</h1>", "Nací en Ciudad Juárez, Chihuahua, México",
+    "<p>Biología del ejercicio · Fisiología clínica del ejercicio", "Formación académica",
     "reembolso de préstamos de los NIH/NHLBI (LRP-REACH)", "Editor sénior, Journal of Strength and Conditioning Research",
     "samuel-montalvo-cv-es.pdf?v=20261225b",
   ]) assert.ok(es.includes(text), text);

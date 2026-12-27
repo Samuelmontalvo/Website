@@ -8,6 +8,8 @@ const aboutCopy = {
     eyebrow: "About me",
     title: "From El Paso to Stanford",
     lead:
+      "I was born in Ciudad Juárez, Chihuahua, Mexico, and went to elementary school there. I then migrated to El Paso, Texas, where I did the rest of my schooling. I am a US citizen.",
+    training:
       "I earned my bachelor's, master's, and doctoral degrees at The University of Texas at El Paso, where I studied clinical exercise physiology and biomechanics. I taught kinesiology at El Paso Community College and later worked as a research associate in UTEP’s Doctor of Physical Therapy program.",
     body:
       "I joined Stanford in 2022 as a Wu Tsai Human Performance Alliance postdoctoral fellow. Since 2024, I have worked in the Division of Cardiovascular Medicine. My affiliations include the Stanford Bioinformatics Center, the Stanford Cardiovascular Institute, and the Wu Tsai Human Performance Alliance. I belong to the American Heart Association, SACNAS, the American College of Sports Medicine and the National Strength and Conditioning Association.",
@@ -51,6 +53,8 @@ const aboutCopy = {
     eyebrow: "Sobre mí",
     title: "De El Paso a Stanford",
     lead:
+      "Nací en Ciudad Juárez, Chihuahua, México, donde estudié la primaria. Después emigré a El Paso, Texas, donde hice el resto de mis estudios. Soy ciudadano estadounidense.",
+    training:
       "Cursé la licenciatura, la maestría y el doctorado en la Universidad de Texas en El Paso (UTEP), donde estudié fisiología clínica del ejercicio y biomecánica. Enseñé kinesiología en El Paso Community College y después trabajé como investigador asociado en el programa de doctorado en fisioterapia de UTEP.",
     body:
       "Llegué a Stanford en 2022 con una beca posdoctoral de la Wu Tsai Human Performance Alliance. Desde 2024 trabajo en la División de Medicina Cardiovascular. Mis afiliaciones incluyen el Stanford Bioinformatics Center, el Stanford Cardiovascular Institute y la Wu Tsai Human Performance Alliance. Soy miembro de la American Heart Association, SACNAS, el American College of Sports Medicine y la National Strength and Conditioning Association.",
@@ -169,6 +173,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <span className="eyebrow">{copy.eyebrow}</span>
           <h1>{copy.title}</h1>
           <p className="about-lead">{copy.lead}</p>
+          <p>{copy.training}</p>
           <p>{copy.body}</p>
           <p>{copy.heritage}</p>
           <div className="page-links">
