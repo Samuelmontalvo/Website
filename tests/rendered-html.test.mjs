@@ -83,6 +83,8 @@ test("every page has the tabs, the profile links and the same page in the other 
 
     assert.doesNotMatch(html, /\/Users\/|file:\/\//);
     assert.doesNotMatch(html, /rm-network|map-panel|<canvas/);
+    // Apps that are no longer listed.
+    assert.doesNotMatch(html, /flight ?lab|jump[ -]atlas/i);
     // The accepted manuscript's DOI is not registered yet.
     assert.doesNotMatch(html, /href="https:\/\/doi\.org\/10\.3389\/fphys\.2026\.2032151"/);
     // Retired wording. Full citations on the publications page can contain the same dates and numbers.
@@ -284,17 +286,15 @@ test("software page lists the apps and the code", async () => {
   for (const path of ["/software", "/es/software"]) {
     const html = await page(path);
     assert.match(html, /<h1>(?:Software for research and teaching|Software para investigación y docencia)<\/h1>/);
-    assert.equal((html.match(/class="software-row"/g) ?? []).length, 4);
+    assert.equal((html.match(/class="software-row"/g) ?? []).length, 2);
     assert.equal((html.match(/class="code-card"/g) ?? []).length, 3);
     assert.match(html, /Code and reproducible workflows|Código y flujos de trabajo reproducibles/);
     for (const text of [
-      "FlightLab EDU", "Exercise Science Practice Lab", "Vertical Jump Atlas", "Metabo-Diet",
-      "flightlab-edu.netlify.app", "exercise-science-exam-prep.netlify.app", "mailto:smontal@stanford.edu?subject=Vertical%20Jump%20Atlas",
-      "tools/vertical-jump-atlas.jpg", "tools/metabo-diet-harmonization.jpg", "tools/flightlab-evidence-review.jpg", "tools/practice-lab.jpg",
+      "Exercise Science Practice Lab", "exercise-science-exam-prep.netlify.app", "tools/practice-lab.jpg",
+      "Metabo-Diet", "mailto:smontal@stanford.edu?subject=Metabo-Diet collaboration", "tools/metabo-diet-harmonization.jpg",
       "github.com/Samuelmontalvo/metabotyping-agentic-workbench", "github.com/Samuelmontalvo/VT_Web_Autodetection",
       "github.com/Samuelmontalvo/Open_S-C_pasco",
     ]) assert.ok(html.includes(text), `${path}: ${text}`);
-    assert.match(html, /Request atlas access|Solicitar acceso al atlas/);
   }
 });
 
@@ -375,14 +375,14 @@ test("ships site-specific metadata and accessible assets", async () => {
 
   await access(new URL("../public/og.jpg", import.meta.url));
   await access(new URL("../public/samuel-montalvo-800.jpg", import.meta.url));
-  await access(new URL("../public/tools/vertical-jump-atlas.jpg", import.meta.url));
   await access(new URL("../public/tools/metabo-diet-harmonization.jpg", import.meta.url));
   await access(new URL("../public/tools/practice-lab.jpg", import.meta.url));
-  await access(new URL("../public/tools/flightlab-evidence-review.jpg", import.meta.url));
   await access(new URL("../public/samuel-montalvo-480.jpg", import.meta.url));
   await access(new URL("../public/samuel-montalvo-cv.pdf", import.meta.url));
   await access(new URL("../public/samuel-montalvo-cv-es.pdf", import.meta.url));
-  await assert.rejects(
-    access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)),
-  );
+  for (const removed of [
+    "../app/_sites-preview/SkeletonPreview.tsx",
+    "../public/tools/flightlab-evidence-review.jpg",
+    "../public/tools/vertical-jump-atlas.jpg",
+  ]) await assert.rejects(access(new URL(removed, import.meta.url)), removed);
 });

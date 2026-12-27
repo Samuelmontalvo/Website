@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   "/software",
   "en",
   "Software",
-  "Teaching apps and research code by Samuel Montalvo for jump analysis, exercise science certification, exercise testing and metabolomics.",
+  "Software by Samuel Montalvo: a practice app for exercise science certifications, and research code for exercise testing, performance testing and metabolomics.",
 );
 
 export default function Software() {

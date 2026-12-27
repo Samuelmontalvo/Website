@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   "/software",
   "es",
   "Software",
-  "Aplicaciones educativas y código de investigación de Samuel Montalvo para analizar saltos, preparar certificaciones y trabajar con pruebas de esfuerzo y metabolómica.",
+  "Software de Samuel Montalvo: una aplicación para preparar certificaciones en ciencias del ejercicio y código para pruebas de esfuerzo, evaluación del rendimiento y metabolómica.",
 );
 
 export default function SpanishSoftware() {
