@@ -28,7 +28,8 @@ const shellCopy = {
 } as const;
 
 // Everything the pages share. Each page marks its first block with id="main-content" for the skip link.
-export function PageShell({ locale, path, children }: { locale: Locale; path: PagePath; children: ReactNode }) {
+// The "page not found" page has no path: no tab is marked and the language switch opens the home page.
+export function PageShell({ locale, path, children }: { locale: Locale; path?: PagePath; children: ReactNode }) {
   const { skip, contact } = shellCopy[locale];
 
   return (

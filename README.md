@@ -15,8 +15,9 @@ The site has five pages in English, with the same pages in Spanish under `/es`:
 
 Each research area on the home page links to one paper on the research page.
 Charts are redrawn from values reported in each paper; keep the source note in
-step when editing them. The contact section and profile icons appear at the end
-of every page.
+step when editing them. In Spanish text, write `\u00a0` before `%` and inside
+thousands, as in `10\u00a0366`, so figures stay on one line. The contact section
+and profile icons appear at the end of every page.
 
 To add a page, list it in `app/site-pages.ts`, which sets the menu and the
 sitemap, then create its English and Spanish routes. The site was a single page
@@ -91,6 +92,8 @@ The existing public pages do not require application secrets or a database.
 | `app/site-pages.ts`, `app/page-shell.tsx` | List of pages, and the menu, title band, contact section and footer they share |
 | `app/page-metadata.ts` | Search and share data for every page except the two home pages |
 | `app/old-links.tsx` | Redirects from the sections of the former single page |
+| `app/not-found.tsx` | "Page not found" page, in the language of the address |
+| `proxy.ts`, `app/request-locale.ts` | Page language, read from the address |
 | `app/exercise-network.tsx`, `app/network-layout.json` | Background network and its generated positions, with motion settings in `app/globals.css` |
 | `app/site-footer.tsx`, `app/profile-icons.tsx` | Profile links and icons on every page |
 | `app/project-areas.tsx` | Research areas and study links |

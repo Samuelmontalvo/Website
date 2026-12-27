@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
+import { requestLocale } from "./request-locale";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.samuelmontalvo.com"),
@@ -74,8 +74,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestHeaders = await headers();
-  const locale = requestHeaders.get("x-site-locale") === "es" ? "es" : "en";
+  const locale = await requestLocale();
 
   return (
     <html lang={locale}>

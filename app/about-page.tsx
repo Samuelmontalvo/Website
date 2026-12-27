@@ -3,6 +3,9 @@ import type { Locale } from "./page";
 import { PageShell } from "./page-shell";
 import { cvHref } from "./site-pages";
 
+// The university's repository opens over http only.
+const thesisRecord = "http://eprints.uanl.mx/31086/";
+
 const aboutCopy = {
   en: {
     eyebrow: "About me",
@@ -33,7 +36,7 @@ const aboutCopy = {
         items: [
           { year: "2026–", text: "Senior Editor, Journal of Strength and Conditioning Research" },
           { year: "2026–", text: "Financial Officer, Stanford University Postdoctoral Association (SURPAS)" },
-          { year: "2025–26", text: "Thesis co-supervisor, Pablo Tadeo Ríos Gallardo, UANL", href: "https://eprints.uanl.mx/31086/1/1080263196.pdf", action: "Read the thesis" },
+          { year: "2025–26", text: "Thesis co-supervisor, Pablo Tadeo Ríos Gallardo, UANL", href: thesisRecord, action: "Read the thesis" },
           { year: "", text: "Section Editor, Journal of Taiji Science", href: "https://www.wtsf.org/ojs/index.php/jts/en/editorial-board", action: "Editorial board" },
         ],
       },
@@ -78,7 +81,7 @@ const aboutCopy = {
         items: [
           { year: "2026–", text: "Editor sénior, Journal of Strength and Conditioning Research" },
           { year: "2026–", text: "Responsable de finanzas, Asociación Posdoctoral de Stanford (SURPAS)" },
-          { year: "2025–26", text: "Codirector de la tesis de Pablo Tadeo Ríos Gallardo, UANL", href: "https://eprints.uanl.mx/31086/1/1080263196.pdf", action: "Leer la tesis" },
+          { year: "2025–26", text: "Codirector de la tesis de Pablo Tadeo Ríos Gallardo, UANL", href: thesisRecord, action: "Leer la tesis" },
           { year: "", text: "Editor de sección, Journal of Taiji Science", href: "https://www.wtsf.org/ojs/index.php/jts/en/editorial-board", action: "Comité editorial" },
         ],
       },

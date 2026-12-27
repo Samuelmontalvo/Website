@@ -101,6 +101,37 @@ test("every page has the tabs, the profile links and the same page in the other 
   }
 });
 
+test("Spanish figures stay on one line", async () => {
+  for (const { path } of allPages.filter(({ locale }) => locale === "es")) {
+    // Spanish puts a space before "%" and inside thousands, and it has to be a non-breaking one.
+    const text = (await page(path)).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "\n");
+    assert.deepEqual(text.match(/.{0,20}\d %|.{0,20}\b\d{1,3} \d{3}\b/g) ?? [], [], path);
+  }
+  assert.match(await page("/es"), /De 10\u00a0366 deportistas[^<]+el 84,9\u00a0% de esos casos/);
+  assert.match(await page("/es/research"), /15\u00a0000 adultos/);
+});
+
+test("a wrong address leads back to the site in the right language", async () => {
+  for (const [path, locale, title] of [
+    ["/no-such-page", "en", "Page not found"], ["/research/no-such-page", "en", "Page not found"],
+    ["/es/no-such-page", "es", "Página no encontrada"], ["/es/research/no-such-page", "es", "Página no encontrada"],
+  ]) {
+    const response = await render(path);
+    assert.equal(response.status, 404, path);
+    const html = await response.text();
+    assert.match(html, new RegExp(`<html lang="${locale}">`), path);
+    assert.deepEqual([...html.matchAll(/<title>([^<]+)<\/title>/g)].map((match) => match[1]), [`${title} | Samuel Montalvo, PhD`], path);
+    assert.match(html, new RegExp(`<h1>${title}</h1>`), path);
+    assert.match(html, /<meta name="robots" content="noindex"/, path);
+    assert.doesNotMatch(html, /rel="(?:canonical|alternate)"/, path);
+    const [, links] = html.match(/<nav class="page-links"[^>]*>([\s\S]+?)<\/nav>/);
+    assert.deepEqual([...links.matchAll(/<a href="([^"]+)">([^<]+?) ?</g)].map((match) => [match[1], match[2]]),
+      Object.entries(tabs).map(([to, label]) => [locale === "es" ? inSpanish(to) : to, label[locale]]), path);
+    assert.doesNotMatch(html, /aria-current="page"/, path);
+    assert.match(html, new RegExp(`class="language-switch" href="${locale === "es" ? "/" : "/es"}"`), path);
+  }
+});
+
 test("links between and within pages lead to a real section", async () => {
   for (const { path } of allPages) {
     const html = await page(path);
@@ -317,7 +348,9 @@ test("about page covers biography, training, funding and service", async () => {
     assert.match(html, /Stanford Bioinformatics Center/);
     assert.match(html, /Cataloging MoTrPAC and Metabolomics Workbench Data/);
     assert.match(html, /Pablo Tadeo Ríos Gallardo/);
-    assert.match(html, /eprints\.uanl\.mx\/31086/);
+    // The university's repository does not open over https.
+    assert.match(html, /href="http:\/\/eprints\.uanl\.mx\/31086\/"/);
+    assert.doesNotMatch(html, /https:\/\/eprints\.uanl\.mx/);
     assert.match(html, /Journal of Taiji Science/);
     assert.match(html, /CPSS,\*D · CSCS,\*D/);
     assert.equal((html.match(/class="education-row"/g) ?? []).length, 5);

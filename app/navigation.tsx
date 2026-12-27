@@ -10,7 +10,7 @@ function onHashChange(update: () => void) {
   return () => window.removeEventListener("hashchange", update);
 }
 
-export function Navigation({ locale, path }: { locale: Locale; path: PagePath }) {
+export function Navigation({ locale, path }: { locale: Locale; path?: PagePath }) {
   const es = locale === "es";
   // Switching language keeps a link to a specific study or section.
   const hash = useSyncExternalStore(onHashChange, () => window.location.hash, () => "");
@@ -43,7 +43,7 @@ export function Navigation({ locale, path }: { locale: Locale; path: PagePath })
           <a
             key={lang}
             className="language-switch"
-            href={pageHref(path, lang) + hash}
+            href={pageHref(path ?? "/", lang) + hash}
             hrefLang={lang}
             aria-label={es ? "EN · Ver sitio en inglés" : "ES · View site in Spanish"}
           >

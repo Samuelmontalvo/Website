@@ -48,7 +48,7 @@ export const selectedPapers: SelectedPaper[] = [
     },
     result: {
       en: "Most changes appeared in only one tissue. Of 8,929 transcripts that changed in muscle, 40% also changed in blood, but only 1% in fat.",
-      es: "La mayoría de los cambios aparecieron en un solo tejido. De los 8929 transcritos que cambiaron en el músculo, el 40 % también cambió en la sangre, pero solo el 1 % en el tejido adiposo.",
+      es: "La mayoría de los cambios aparecieron en un solo tejido. De los 8929 transcritos que cambiaron en el músculo, el 40\u00a0% también cambió en la sangre, pero solo el 1\u00a0% en el tejido adiposo.",
     },
     chart: {
       title: { en: "Muscle changes also found in another tissue", es: "Cambios del músculo también presentes en otro tejido" },
@@ -153,7 +153,7 @@ export const selectedPapers: SelectedPaper[] = [
       title: { en: "Link with point differential", es: "Relación con la diferencia de puntos" },
       rows: [
         [{ en: "Reactive strength index", es: "Índice de fuerza reactiva" }, { en: "ρ = 0.46 (p = 0.024)", es: "ρ = 0,46 (p = 0,024)" }],
-        [{ en: "Variance predicted by any one test", es: "Varianza predicha por una sola prueba" }, { en: "4% or less", es: "4 % o menos" }],
+        [{ en: "Variance predicted by any one test", es: "Varianza predicha por una sola prueba" }, { en: "4% or less", es: "4\u00a0% o menos" }],
       ],
     },
     source: { en: "Values from the abstract; prediction was cross-validated", es: "Valores del resumen; predicción con validación cruzada" },
@@ -220,7 +220,7 @@ export const selectedPapers: SelectedPaper[] = [
       rows: [
         [{ en: "Comparison", es: "Comparación" }, { en: "Language-model vs. generic messages", es: "Mensajes de un modelo de lenguaje frente a genéricos" }],
         [{ en: "Main outcome", es: "Variable principal" }, { en: "Change in daily steps", es: "Cambio en los pasos diarios" }],
-        [{ en: "Enrollment target", es: "Meta de inclusión" }, { en: "15,000 adults, US and UK", es: "15 000 adultos, EE. UU. y Reino Unido" }],
+        [{ en: "Enrollment target", es: "Meta de inclusión" }, { en: "15,000 adults, US and UK", es: "15\u00a0000 adultos, EE. UU. y Reino Unido" }],
       ],
     },
     source: { en: "Details from the abstract", es: "Datos del resumen" },

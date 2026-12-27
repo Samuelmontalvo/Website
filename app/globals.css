@@ -195,6 +195,8 @@ details[open] > summary .lucide-chevron-down { transform: rotate(180deg); }
 .about-context p { margin: 0; font-size: 14px; line-height: 1.7; }
 /* Contact and footer, on every page */
 .contact-section { padding-block: 72px; border-block: 1px solid #eadede; background: #faf5f5; }
+/* The "page not found" page has nothing between these two, and one line is enough */
+.page-header + .contact-section { border-top: 0; }
 .contact-inner > p { max-width: 680px; color: var(--ink-soft); font-size: 16px; }
 .contact-actions { margin-top: 28px; }
 .footer { padding-block: 44px 28px; font-size: 13px; line-height: 1.35; color: var(--ink-soft); }

@@ -138,7 +138,7 @@ const recentUpdatesByLocale = {
       {
         date: "17 dic.",
         dateTime: "2026-12-17",
-        text: "De 10 366 deportistas jóvenes, 53 tenían bloqueo completo de rama derecha según la revisión de expertos. Los criterios convencionales de ECG identificaron el 84,9 % de esos casos y los específicos para deportistas, el 62,3 %. La especificidad superó el 99,9 % con ambos.",
+        text: "De 10\u00a0366 deportistas jóvenes, 53 tenían bloqueo completo de rama derecha según la revisión de expertos. Los criterios convencionales de ECG identificaron el 84,9\u00a0% de esos casos y los específicos para deportistas, el 62,3\u00a0%. La especificidad superó el 99,9\u00a0% con ambos.",
         href: "https://pubmed.ncbi.nlm.nih.gov/43200194/",
         action: "Leer el artículo",
       },
@@ -172,7 +172,7 @@ const recentUpdatesByLocale = {
       {
         date: "23 nov.",
         dateTime: "2026-11-23",
-        text: "En un ensayo cruzado y aleatorizado, 15 hombres entrenados en fuerza completaron en promedio 10,7 repeticiones más de sentadilla en máquina hack con malato de citrulina que con placebo (IC del 95 %, de 1,4 a 20,0).",
+        text: "En un ensayo cruzado y aleatorizado, 15 hombres entrenados en fuerza completaron en promedio 10,7 repeticiones más de sentadilla en máquina hack con malato de citrulina que con placebo (IC del 95\u00a0%, de 1,4 a 20,0).",
         href: "https://pubmed.ncbi.nlm.nih.gov/43070796/",
         action: "Leer el artículo",
       },
