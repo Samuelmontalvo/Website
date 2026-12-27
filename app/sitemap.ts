@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
+import { pageHref, sitePages } from "./site-pages";
 
 const site = "https://www.samuelmontalvo.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [["/", "/es"], ["/publications", "/es/publications"]].flatMap(([en, es]) =>
-    [en, es].map(path => ({
-      url: site + path,
-      alternates: { languages: { en: site + en, es: site + es } },
-    })),
-  );
+  return sitePages.flatMap(({ path }) => {
+    const languages = { en: site + pageHref(path, "en"), es: site + pageHref(path, "es") };
+    return Object.values(languages).map(url => ({ url, alternates: { languages } }));
+  });
 }

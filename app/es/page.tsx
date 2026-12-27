@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PortfolioPage } from "../page";
+import { HomePage } from "../page";
 
 export const metadata: Metadata = {
   title: {
@@ -59,5 +59,5 @@ export const metadata: Metadata = {
 };
 
 export default function SpanishHome() {
-  return <PortfolioPage locale="es" />;
+  return <HomePage locale="es" />;
 }

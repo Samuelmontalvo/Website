@@ -1,7 +1,9 @@
 import { Activity, ArrowRight, Dna, HeartPulse, PersonStanding, Smartphone, Wind } from "lucide-react";
 import type { Locale } from "./page";
+import { pageHref } from "./site-pages";
 
-const areas = [
+// Each area links to one study on the Research page.
+export const areas = [
   {
     icon: Dna,
     study: "motrpac-acute-multi-omics",
@@ -96,7 +98,7 @@ export function ProjectAreas({ locale }: { locale: Locale }) {
           <Icon size={28} aria-hidden="true" />
           <h3>{area[locale].title}</h3>
           <p>{area[locale].body}</p>
-          <a href={`#${study}`}>{area[locale].link} <ArrowRight aria-hidden="true" /></a>
+          <a href={`${pageHref("/research", locale)}#${study}`}>{area[locale].link} <ArrowRight aria-hidden="true" /></a>
         </article>
       ))}
     </div>

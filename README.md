@@ -3,12 +3,25 @@
 Source for [samuelmontalvo.com](https://www.samuelmontalvo.com/), Samuel
 Montalvo's bilingual research profile and tools portfolio.
 
-Both English and Spanish pages lead with the research areas, publications and
-software, followed by biography, education, service and contact information.
-Each research topic links to a selected paper, which states its design, main
-result, author role and DOI. Charts are redrawn from values reported in each
-paper; keep the source note in step when editing them. The searchable list of
-all records is at `/publications` and `/es/publications`.
+The site has five pages in English, with the same pages in Spanish under `/es`:
+
+| Page | Address | Content |
+| --- | --- | --- |
+| Home | `/` | Introduction, research areas and recent updates |
+| Research | `/research` | Six selected papers with their design, main result, author role and DOI |
+| Publications | `/publications` | Searchable list of all records |
+| Software | `/software` | Apps and code |
+| About | `/about` | Biography, training, funding, service and honors |
+
+Each research area on the home page links to one paper on the research page.
+Charts are redrawn from values reported in each paper; keep the source note in
+step when editing them. The contact section and profile icons appear at the end
+of every page.
+
+To add a page, list it in `app/site-pages.ts`, which sets the menu and the
+sitemap, then create its English and Spanish routes. The site was a single page
+until December 2026. `app/old-links.tsx` sends links to its sections, such as
+`/#about`, to the page that has them now.
 
 A network behind the introduction links genes, proteins and metabolites to
 clinical measures. Color shows the type of data and size shows how many links a
@@ -18,9 +31,9 @@ or participant data. To change it, edit and run
 portrait and color key. The motion uses CSS only, ends within 4.5 seconds and
 is skipped when a visitor prefers reduced motion.
 
-Every page ends with icons for the profiles listed in `app/site-footer.tsx`.
-The PubMed link is a search by full name or ORCID, because surname and initials
-also return other authors.
+The profile icons are listed in `app/site-footer.tsx`. The PubMed link is a
+search by full name or ORCID, because surname and initials also return other
+authors.
 
 ## Publication record
 
@@ -34,17 +47,18 @@ summary includes 40 more from 2023–2026 without individual references.
 To refresh the counts, use the final English Markdown CV. The generator
 preserves citation anchors, uses curated article links, and stops for
 unrecognized categories or manuscript statuses. Replace both PDFs in
-`public/` and update the PDF query strings and test expectations.
+`public/` and update the PDF query strings in `app/site-pages.ts` and the test
+expectations.
 
 ```bash
 node scripts/generate-publications-data.mjs path/to/samuel-montalvo-academic-cv-en.md app/publications-data.ts
 ```
 
-Both homepages show the category totals and six selected papers. The full list
-is on the publications pages and in the CV PDFs. Author roles are read from the
-citation order. An accepted manuscript shows "In press" without a DOI link,
-because the DOI may not resolve before publication. In the homepage updates,
-replace its `status` with `href` and `action` once the DOI works.
+The research pages show the category totals and six selected papers. The full
+list is on the publications pages and in the CV PDFs. Author roles are read from
+the citation order. An accepted manuscript shows "In press" without a DOI link,
+because the DOI may not resolve before publication. In the updates on the home
+page, replace its `status` with `href` and `action` once the DOI works.
 
 ## Run locally
 
@@ -57,8 +71,8 @@ npm ci
 npm run dev
 ```
 
-Use the local URL printed by the development server. The English page is at `/`
-and the Spanish page is at `/es`.
+Use the local URL printed by the development server. English pages start at `/`
+and Spanish pages at `/es`.
 
 ```bash
 npm run build  # Build the production application
@@ -72,7 +86,11 @@ The existing public pages do not require application secrets or a database.
 
 | Location | Purpose |
 | --- | --- |
-| `app/page.tsx`, `app/es/page.tsx` | English profile and Spanish entry point |
+| `app/page.tsx`, `app/research-page.tsx`, `app/publications-page.tsx`, `app/software-page.tsx`, `app/about-page.tsx` | Content of each page in both languages |
+| `app/*/page.tsx`, `app/es/` | Address, title and description of each page |
+| `app/site-pages.ts`, `app/page-shell.tsx` | List of pages, and the menu, title band, contact section and footer they share |
+| `app/page-metadata.ts` | Search and share data for every page except the two home pages |
+| `app/old-links.tsx` | Redirects from the sections of the former single page |
 | `app/exercise-network.tsx`, `app/network-layout.json` | Background network and its generated positions, with motion settings in `app/globals.css` |
 | `app/site-footer.tsx`, `app/profile-icons.tsx` | Profile links and icons on every page |
 | `app/project-areas.tsx` | Research areas and study links |
@@ -80,10 +98,10 @@ The existing public pages do not require application secrets or a database.
 | `app/publications-data.ts` | Source records for the publication list and totals |
 | `app/globals.css`, `app/layout.tsx` | Styling, page layout, and metadata |
 | `app/result-chart.tsx` | Result charts, built as accessible tables |
-| `app/publications-page.tsx`, `app/publication-browser.tsx` | Searchable publication list |
+| `app/publication-browser.tsx` | Searchable publication list |
 | `app/publication-stats.ts` | Author roles and counts |
 | `app/structured-data.tsx`, `app/robots.ts`, `app/sitemap.ts` | Search engine metadata |
-| `app/navigation.tsx`, `app/mobile-menu.tsx` | Section tracking, language switch and mobile menu |
+| `app/navigation.tsx`, `app/mobile-menu.tsx` | Tabs, language switch and mobile menu |
 | `public/` | Portraits, project images, and bilingual CV PDFs |
 | `tests/rendered-html.test.mjs` | Server-rendered page and asset checks |
 | `scripts/generate-network-layout.mjs` | Generates the background network's positions |

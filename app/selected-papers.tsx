@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { articleCount, firstAuthorCount, lastAuthorCount, type AuthorRole } from "./publication-stats";
 import { publicationGroups, totalPublicationCount } from "./publications-data";
 import { ResultChart, type ChartRow } from "./result-chart";
+import { cvHref, pageHref } from "./site-pages";
 
 type LocalizedText = Record<Locale, string>;
 
@@ -27,7 +28,7 @@ type SelectedPaper = {
 const same = (text: string): LocalizedText => ({ en: text, es: text });
 
 // Every value below comes from the cited paper. Keep the source note in step with any edit.
-const selectedPapers: SelectedPaper[] = [
+export const selectedPapers: SelectedPaper[] = [
   {
     id: "motrpac-acute-multi-omics",
     year: "2026",
@@ -261,23 +262,23 @@ const selectedCopy = {
   },
 } as const;
 
-export function SelectedPapers({ locale, cv }: { locale: Locale; cv: string }) {
+export function SelectedPapers({ locale }: { locale: Locale }) {
   const copy = selectedCopy[locale];
-  // The publications page and research updates cover accepted work awaiting publication.
+  // The publications page and the updates on the home page cover accepted work awaiting publication.
   const counts = publicationGroups
     .filter(group => group.id !== "accepted")
     .map(({ id, items }) => `${items.length} ${copy.categories[id]}`);
 
   return (
-    <section id="selected-papers" className="selected-papers" aria-labelledby="selected-papers-title">
+    <section id="selected-papers" className="selected-papers section-shell" aria-labelledby="selected-papers-title">
       <header className="selected-papers-heading">
         <div>
           <h2 id="selected-papers-title">{copy.title}</h2>
           <p>{new Intl.ListFormat(locale).format(counts)}. {copy.authorship}</p>
         </div>
         <div className="selected-papers-actions">
-          <a href={locale === "es" ? "/es/publications" : "/publications"}>{copy.all} <ArrowRight aria-hidden="true" /></a>
-          <a href={cv} download><Download aria-hidden="true" /> {copy.cv}</a>
+          <a href={pageHref("/publications", locale)}>{copy.all} <ArrowRight aria-hidden="true" /></a>
+          <a href={cvHref(locale)} download><Download aria-hidden="true" /> {copy.cv}</a>
         </div>
       </header>
 

@@ -1,66 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { MobileMenu } from "./mobile-menu";
 import type { Locale } from "./page";
+import { pageHref, sitePages, type PagePath } from "./site-pages";
 
-const destinations = [
-  ["projects", "Research", "Investigación"],
-  ["publications", "Publications", "Publicaciones"],
-  ["tools", "Software", "Software"],
-  ["about", "About", "Sobre mí"],
-  ["contact", "Contact", "Contacto"],
-] as const;
+function onHashChange(update: () => void) {
+  window.addEventListener("hashchange", update);
+  return () => window.removeEventListener("hashchange", update);
+}
 
-export function Navigation({ locale, page = "home" }: { locale: Locale; page?: "home" | "publications" }) {
+export function Navigation({ locale, path }: { locale: Locale; path: PagePath }) {
   const es = locale === "es";
-  const home = es ? "/es" : "/";
-  const archive = page === "publications";
-  const [active, setActive] = useState("");
-  const [target, setTarget] = useState("");
+  // Switching language keeps a link to a specific study or section.
+  const hash = useSyncExternalStore(onHashChange, () => window.location.hash, () => "");
 
-  useEffect(() => {
-    if (archive) return;
-    const sections = destinations.map(([id]) => document.getElementById(id)!);
-    const trackPosition = () => {
-      let current = "";
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= 130) current = section.id;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        current = "contact";
-      }
-      setActive(current);
-      // Keep a deep link to a specific study when it is still in view.
-      const anchor = document.getElementById(window.location.hash.slice(1));
-      const rect = anchor?.getBoundingClientRect();
-      setTarget(anchor && rect && rect.top >= -20 && rect.top < window.innerHeight ? anchor.id : current);
-    };
-    trackPosition();
-    window.addEventListener("scroll", trackPosition, { passive: true });
-    window.addEventListener("resize", trackPosition);
-    window.addEventListener("hashchange", trackPosition);
-    return () => {
-      window.removeEventListener("scroll", trackPosition);
-      window.removeEventListener("resize", trackPosition);
-      window.removeEventListener("hashchange", trackPosition);
-    };
-  }, [archive]);
-
-  const links = destinations.map(([id, en, spanish]) => (
+  const links = [
+    ...sitePages.map(page => ({ href: pageHref(page.path, locale), label: page[locale], current: page.path === path })),
+    // Contact is at the end of every page.
+    { href: "#contact", label: es ? "Contacto" : "Contact", current: false },
+  ].map(({ href, label, current }) => (
     <a
-      key={id}
-      href={archive ? (id === "publications" ? "#top" : `${home}#${id}`) : `#${id}`}
-      aria-current={archive ? (id === "publications" ? "page" : undefined) : id === active ? "location" : undefined}
+      key={href}
+      href={href}
+      aria-current={current ? "page" : undefined}
       onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}
     >
-      {es ? spanish : en}
+      {label}
     </a>
   ));
 
   return (
     <nav className="topbar" aria-label={es ? "Navegación principal" : "Main navigation"}>
-      <a className="wordmark" href={archive ? home : "#top"}>
+      <a className="wordmark" href={pageHref("/", locale)}>
         <strong>Samuel Montalvo<span>, PhD</span></strong>
       </a>
       <div className="nav-links">{links}</div>
@@ -71,7 +43,7 @@ export function Navigation({ locale, page = "home" }: { locale: Locale; page?: "
           <a
             key={lang}
             className="language-switch"
-            href={archive ? (es ? "/publications" : "/es/publications") : (es ? "/" : "/es") + (target ? "#" + target : "")}
+            href={pageHref(path, lang) + hash}
             hrefLang={lang}
             aria-label={es ? "EN · Ver sitio en inglés" : "ES · View site in Spanish"}
           >
@@ -79,7 +51,7 @@ export function Navigation({ locale, page = "home" }: { locale: Locale; page?: "
           </a>
         ))}
       </div>
-      <MobileMenu label={es ? "Menú" : "Menu"} navigationLabel={es ? "Secciones" : "Sections"}>
+      <MobileMenu label={es ? "Menú" : "Menu"} navigationLabel={es ? "Páginas" : "Pages"}>
         {links}
       </MobileMenu>
     </nav>
