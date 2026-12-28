@@ -21,7 +21,7 @@ const tools = [
     title: "Exercise Science Practice Lab",
     subtitle: "Practice questions for exercise science certifications",
     body: "I built this independent multilingual study tool for ACSM-CEP, NSCA-CPSS, and NSCA-CSCS preparation. It uses original question banks and tracks weak areas for targeted review.",
-    href: "https://exercise-science-exam-prep.netlify.app/",
+    href: "https://exercise-science-exams.netlify.app/",
     action: "Open Practice Lab",
     image: "/tools/practice-lab.jpg",
     imageAlt: {

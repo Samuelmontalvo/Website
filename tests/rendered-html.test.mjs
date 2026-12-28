@@ -321,7 +321,7 @@ test("software page lists the apps and the code", async () => {
     assert.equal((html.match(/class="code-card"/g) ?? []).length, 3);
     assert.match(html, /Code and reproducible workflows|Código y flujos de trabajo reproducibles/);
     for (const text of [
-      "Exercise Science Practice Lab", "exercise-science-exam-prep.netlify.app", "tools/practice-lab.jpg",
+      "Exercise Science Practice Lab", "exercise-science-exams.netlify.app", "tools/practice-lab.jpg",
       "Metabo-Diet", "mailto:smontal@stanford.edu?subject=Metabo-Diet collaboration", "tools/metabo-diet-harmonization.jpg",
       "github.com/Samuelmontalvo/metabotyping-agentic-workbench", "github.com/Samuelmontalvo/VT_Web_Autodetection",
       "github.com/Samuelmontalvo/Open_S-C_pasco",
